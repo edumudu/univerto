@@ -1,51 +1,35 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { FrequencyUnitConverter } from './frequency-unit-converter';
-import { FREQUENCY_UNIT } from '../constants/frequency-unit';
+import { FREQUENCY_UNIT, type FrequencyUnit } from '../constants/frequency-unit';
+
+// Factors from NIST SP 811, Chapter 4 (SI prefixes) and Chapter 5 (1 min = 60 s); 1 revolution = 360 degrees
+const FACTORS: Record<FrequencyUnit, Rational> = {
+  millihertz: new Rational(1, 1000),
+  hertz: new Rational(1, 1),
+  kilohertz: new Rational(1000, 1),
+  megahertz: new Rational(1_000_000, 1),
+  gigahertz: new Rational(1_000_000_000, 1),
+  terahertz: new Rational(1_000_000_000_000, 1),
+  rpm: new Rational(1, 60),
+  degree_per_second: new Rational(1, 360),
+};
 
 describe('FrequencyUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [FrequencyUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = FrequencyUnitConverter.from(1, unit)
+        .to(FREQUENCY_UNIT.HERTZ)
+        .convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
     {
       from: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.MILLIHERTZ,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.MILLIHERTZ,
-        quantity: 1000,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1000,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.KILOHERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.KILOHERTZ,
-        quantity: 1,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
         unit: FREQUENCY_UNIT.KILOHERTZ,
         quantity: 1000,
       },
@@ -56,68 +40,18 @@ describe('FrequencyUnitConverter', () => {
     },
     {
       from: {
-        unit: FREQUENCY_UNIT.MEGAHERTZ,
-        quantity: 1000,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.GIGAHERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.GIGAHERTZ,
-        quantity: 1000,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.TERAHERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.RPM,
-        quantity: 60,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
+        unit: FREQUENCY_UNIT.DEGREE_PER_SECOND,
+        quantity: 90,
       },
       to: {
         unit: FREQUENCY_UNIT.RPM,
-        quantity: 60,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.DEGREE_PER_SECOND,
-        quantity: 360,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: FREQUENCY_UNIT.HERTZ,
-        quantity: 1,
-      },
-      to: {
-        unit: FREQUENCY_UNIT.DEGREE_PER_SECOND,
-        quantity: 360,
+        quantity: 15,
       },
     },
   ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
     const result = FrequencyUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
+    expect(result).toBe(to.quantity);
   });
 
   it('should return the original value when converting there and back', () => {
@@ -130,47 +64,7 @@ describe('FrequencyUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle audio frequency conversions', () => {
-    const result = FrequencyUnitConverter.from(440, FREQUENCY_UNIT.HERTZ)
-      .to(FREQUENCY_UNIT.KILOHERTZ)
-      .convert();
-
-    expect(result).toBe(0.44);
-  });
-
-  it('should correctly handle radio frequency conversions', () => {
-    const result = FrequencyUnitConverter.from(100, FREQUENCY_UNIT.MEGAHERTZ)
-      .to(FREQUENCY_UNIT.KILOHERTZ)
-      .convert();
-
-    expect(result).toBe(100000);
-  });
-
-  it('should correctly handle CPU frequency conversions', () => {
-    const result = FrequencyUnitConverter.from(3.5, FREQUENCY_UNIT.GIGAHERTZ)
-      .to(FREQUENCY_UNIT.MEGAHERTZ)
-      .convert();
-
-    expect(result).toBe(3500);
-  });
-
-  it('should correctly handle motor speed conversions', () => {
-    const result = FrequencyUnitConverter.from(3000, FREQUENCY_UNIT.RPM)
-      .to(FREQUENCY_UNIT.HERTZ)
-      .convert();
-
-    expect(result).toBe(50);
-  });
-
-  it('should correctly handle angular velocity conversions', () => {
-    const result = FrequencyUnitConverter.from(180, FREQUENCY_UNIT.DEGREE_PER_SECOND)
-      .to(FREQUENCY_UNIT.HERTZ)
-      .convert();
-
-    expect(result).toBe(0.5);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -202,120 +96,6 @@ describe('FrequencyUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('real world conversions', () => {
-    it('should correctly convert musical note A4', () => {
-      const result = FrequencyUnitConverter.from(440, FREQUENCY_UNIT.HERTZ)
-        .to(FREQUENCY_UNIT.MILLIHERTZ)
-        .convert();
-
-      expect(result).toBe(440000);
-    });
-
-    it('should correctly convert FM radio frequency', () => {
-      const result = FrequencyUnitConverter.from(101.1, FREQUENCY_UNIT.MEGAHERTZ)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(101100000);
-    });
-
-    it('should correctly convert WiFi 2.4GHz frequency', () => {
-      const result = FrequencyUnitConverter.from(2.4, FREQUENCY_UNIT.GIGAHERTZ)
-        .to(FREQUENCY_UNIT.MEGAHERTZ)
-        .convert();
-
-      expect(result).toBe(2400);
-    });
-
-    it('should correctly convert car engine RPM', () => {
-      const result = FrequencyUnitConverter.from(6000, FREQUENCY_UNIT.RPM)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(100);
-    });
-
-    it('should correctly convert hard drive speed', () => {
-      const result = FrequencyUnitConverter.from(7200, FREQUENCY_UNIT.RPM)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(120);
-    });
-
-    it('should correctly convert power line frequency', () => {
-      const result = FrequencyUnitConverter.from(60, FREQUENCY_UNIT.HERTZ)
-        .to(FREQUENCY_UNIT.MILLIHERTZ)
-        .convert();
-
-      expect(result).toBe(60000);
-    });
-
-    it('should correctly convert light frequency', () => {
-      const result = FrequencyUnitConverter.from(500, FREQUENCY_UNIT.TERAHERTZ)
-        .to(FREQUENCY_UNIT.GIGAHERTZ)
-        .convert();
-
-      expect(result).toBe(500000);
-    });
-
-    it('should correctly convert turntable speed', () => {
-      const result = FrequencyUnitConverter.from(33.33, FREQUENCY_UNIT.RPM)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBeCloseTo(0.5555, 4);
-    });
-
-    it('should correctly convert processor clock speed', () => {
-      const result = FrequencyUnitConverter.from(4.2, FREQUENCY_UNIT.GIGAHERTZ)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(4200000000);
-    });
-
-    it('should correctly convert AM radio frequency', () => {
-      const result = FrequencyUnitConverter.from(1000, FREQUENCY_UNIT.KILOHERTZ)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(1000000);
-    });
-
-    it('should correctly convert rotation from degrees per second', () => {
-      const result = FrequencyUnitConverter.from(90, FREQUENCY_UNIT.DEGREE_PER_SECOND)
-        .to(FREQUENCY_UNIT.RPM)
-        .convert();
-
-      expect(result).toBe(15);
-    });
-
-    it('should correctly convert RPM to degrees per second', () => {
-      const result = FrequencyUnitConverter.from(10, FREQUENCY_UNIT.RPM)
-        .to(FREQUENCY_UNIT.DEGREE_PER_SECOND)
-        .convert();
-
-      expect(result).toBe(60);
-    });
-
-    it('should correctly convert microwave oven frequency', () => {
-      const result = FrequencyUnitConverter.from(2.45, FREQUENCY_UNIT.GIGAHERTZ)
-        .to(FREQUENCY_UNIT.MEGAHERTZ)
-        .convert();
-
-      expect(result).toBe(2450);
-    });
-
-    it('should correctly convert Bluetooth frequency', () => {
-      const result = FrequencyUnitConverter.from(2.402, FREQUENCY_UNIT.GIGAHERTZ)
-        .to(FREQUENCY_UNIT.HERTZ)
-        .convert();
-
-      expect(result).toBe(2402000000);
     });
   });
 });
