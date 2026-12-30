@@ -1,9 +1,9 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { DataUnit } from './data-unit'
+import type { DataUnit } from './data-unit';
 import { DATA_UNIT } from './data-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
-const BIT = new Rational(1, 1); 
+const BIT = new Rational(1, 1);
 const BYTE = scaleUnit(BIT, 8);
 
 const KILOBYTE = scaleUnit(BYTE, 1_000);
@@ -19,7 +19,6 @@ const GIBIBYTE = scaleUnit(MEBIBYTE, 1_024);
 const TEBIBYTE = scaleUnit(GIBIBYTE, 1_024);
 const PEBIBYTE = scaleUnit(TEBIBYTE, 1_024);
 const EXBIBYTE = scaleUnit(PEBIBYTE, 1_024);
-
 
 export const dataScale: Record<DataUnit, Rational> = {
   [DATA_UNIT.BIT]: BIT,

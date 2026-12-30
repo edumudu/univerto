@@ -1,5 +1,5 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { MassUnit } from './mass-unit'
+import type { MassUnit } from './mass-unit';
 import { MASS_UNIT } from './mass-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
@@ -11,8 +11,8 @@ const KILOGRAM = scaleUnit(GRAM, 1_000);
 const METRIC_TON = scaleUnit(KILOGRAM, 1_000);
 
 const OUNCE = scaleUnit(GRAM, 28349523125, 1e9);
-const POUND = scaleUnit(OUNCE, 16) 
-const STONE = scaleUnit(POUND, 14) 
+const POUND = scaleUnit(OUNCE, 16);
+const STONE = scaleUnit(POUND, 14);
 const SHORT_TON = scaleUnit(POUND, 2_000);
 const LONG_TON = scaleUnit(POUND, 2_240);
 

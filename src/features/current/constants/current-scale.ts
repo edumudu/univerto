@@ -1,5 +1,5 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { CurrentUnit } from './current-unit'
+import type { CurrentUnit } from './current-unit';
 import { CURRENT_UNIT } from './current-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
@@ -10,7 +10,6 @@ const KILOAMPERE = scaleUnit(AMPERE, 1e3);
 
 export const currentScale: Record<CurrentUnit, Rational> = {
   [CURRENT_UNIT.MILLIAMPERE]: MILLIAMPERE,
-  [CURRENT_UNIT.AMPERE]:      AMPERE,
-  [CURRENT_UNIT.KILOAMPERE]:  KILOAMPERE,
+  [CURRENT_UNIT.AMPERE]: AMPERE,
+  [CURRENT_UNIT.KILOAMPERE]: KILOAMPERE,
 };
-

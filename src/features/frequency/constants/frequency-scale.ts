@@ -1,5 +1,5 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { FrequencyUnit } from './frequency-unit'
+import type { FrequencyUnit } from './frequency-unit';
 import { FREQUENCY_UNIT } from './frequency-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
@@ -20,13 +20,12 @@ const RPM = scaleUnit(HERTZ, 1, 60);
 const DEGREE_PER_SECOND = scaleUnit(HERTZ, 1, 360);
 
 export const frequencyScale: Record<FrequencyUnit, Rational> = {
-  [FREQUENCY_UNIT.MILLIHERTZ]:         MILLIHERTZ,
-  [FREQUENCY_UNIT.HERTZ]:              HERTZ,
-  [FREQUENCY_UNIT.KILOHERTZ]:          KILOHERTZ,
-  [FREQUENCY_UNIT.MEGAHERTZ]:          MEGAHERTZ,
-  [FREQUENCY_UNIT.GIGAHERTZ]:          GIGAHERTZ,
-  [FREQUENCY_UNIT.TERAHERTZ]:          TERAHERTZ,
-  [FREQUENCY_UNIT.RPM]:                RPM,
-  [FREQUENCY_UNIT.DEGREE_PER_SECOND]:  DEGREE_PER_SECOND,
+  [FREQUENCY_UNIT.MILLIHERTZ]: MILLIHERTZ,
+  [FREQUENCY_UNIT.HERTZ]: HERTZ,
+  [FREQUENCY_UNIT.KILOHERTZ]: KILOHERTZ,
+  [FREQUENCY_UNIT.MEGAHERTZ]: MEGAHERTZ,
+  [FREQUENCY_UNIT.GIGAHERTZ]: GIGAHERTZ,
+  [FREQUENCY_UNIT.TERAHERTZ]: TERAHERTZ,
+  [FREQUENCY_UNIT.RPM]: RPM,
+  [FREQUENCY_UNIT.DEGREE_PER_SECOND]: DEGREE_PER_SECOND,
 };
-

@@ -10,4 +10,3 @@ export const FREQUENCY_UNIT = Object.freeze({
   RPM: 'rpm',
   DEGREE_PER_SECOND: 'degree_per_second',
 });
-

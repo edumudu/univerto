@@ -1,6 +1,6 @@
-import {describe, expect, it} from 'vitest'
-import { DataUnitConverter } from './data-unit-converter'
-import { DATA_UNIT } from '../constants/data-unit'
+import { describe, expect, it } from 'vite-plus/test';
+import { DataUnitConverter } from './data-unit-converter';
+import { DATA_UNIT } from '../constants/data-unit';
 
 describe('DataUnitConverter', () => {
   it.each([
@@ -12,7 +12,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 0.125,
-      }
+      },
     },
     {
       from: {
@@ -22,7 +22,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.KILOBYTE,
         quantity: 0.001,
-      }
+      },
     },
     {
       from: {
@@ -32,7 +32,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.MEGABYTE,
         quantity: 0.1,
-      }
+      },
     },
     {
       from: {
@@ -41,8 +41,8 @@ describe('DataUnitConverter', () => {
       },
       to: {
         unit: DATA_UNIT.GIGABYTE,
-        quantity: 0.001
-      }
+        quantity: 0.001,
+      },
     },
     {
       from: {
@@ -52,7 +52,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000,
-      }
+      },
     },
     {
       from: {
@@ -62,7 +62,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000_000,
-      }
+      },
     },
     {
       from: {
@@ -72,7 +72,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000_000_000,
-      }
+      },
     },
     {
       from: {
@@ -82,7 +82,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000_000_000_000,
-      }
+      },
     },
     {
       from: {
@@ -92,7 +92,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000_000_000_000_000,
-      }
+      },
     },
     {
       from: {
@@ -102,7 +102,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 1_000_000_000_000_000_000,
-      }
+      },
     },
     {
       from: {
@@ -112,7 +112,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 10,
-      }
+      },
     },
     {
       from: {
@@ -122,7 +122,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 20,
-      }
+      },
     },
     {
       from: {
@@ -132,7 +132,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 30,
-      }
+      },
     },
     {
       from: {
@@ -142,7 +142,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 40,
-      }
+      },
     },
     {
       from: {
@@ -152,7 +152,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 50,
-      }
+      },
     },
     {
       from: {
@@ -162,7 +162,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.BYTE,
         quantity: 2 ** 60,
-      }
+      },
     },
     {
       from: {
@@ -172,7 +172,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.KILOBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -182,7 +182,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.MEGABYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -192,7 +192,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.GIGABYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -202,7 +202,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.TERABYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -212,7 +212,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.PETABYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -222,7 +222,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.EXABYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -232,7 +232,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.KIBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -242,7 +242,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.MEBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -252,7 +252,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.GIBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -262,7 +262,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.TEBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -272,7 +272,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.PEBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -282,7 +282,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.EXBIBYTE,
         quantity: 1,
-      }
+      },
     },
     {
       from: {
@@ -292,7 +292,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.KIBIBYTE,
         quantity: 1_024,
-      }
+      },
     },
     {
       from: {
@@ -302,7 +302,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.MEBIBYTE,
         quantity: 1_024,
-      }
+      },
     },
     {
       from: {
@@ -312,7 +312,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.GIBIBYTE,
         quantity: 1_024,
-      }
+      },
     },
     {
       from: {
@@ -322,7 +322,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.TEBIBYTE,
         quantity: 1_024,
-      }
+      },
     },
     {
       from: {
@@ -332,7 +332,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.PEBIBYTE,
         quantity: 1_024,
-      }
+      },
     },
     {
       from: {
@@ -342,7 +342,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.KILOBYTE,
         quantity: 1_000,
-      }
+      },
     },
     {
       from: {
@@ -352,7 +352,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.MEGABYTE,
         quantity: 1_000,
-      }
+      },
     },
     {
       from: {
@@ -362,7 +362,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.GIGABYTE,
         quantity: 1_000,
-      }
+      },
     },
     {
       from: {
@@ -372,7 +372,7 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.TERABYTE,
         quantity: 1_000,
-      }
+      },
     },
     {
       from: {
@@ -382,62 +382,60 @@ describe('DataUnitConverter', () => {
       to: {
         unit: DATA_UNIT.PETABYTE,
         quantity: 1_000,
-      }
+      },
     },
-  ])('should convert "$from.quantity" $from.unit to to "$to.quantity" $to.unit', ({from, to}) => {
-    const result = DataUnitConverter.from(from.quantity, from.unit).to(to.unit).convert()
+  ])('should convert "$from.quantity" $from.unit to to "$to.quantity" $to.unit', ({ from, to }) => {
+    const result = DataUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
-    expect(result).toBe(to.quantity)
-  })
-  
+    expect(result).toBe(to.quantity);
+  });
+
   it('should return the original value when converting there and back', () => {
-    const value = 12345
-    const originalUnit = DATA_UNIT.BIT
-    const converted = DataUnitConverter.from(value, originalUnit).to(DATA_UNIT.BYTE).convert()
-    const convertedBack = DataUnitConverter.from(converted, DATA_UNIT.BYTE).to(originalUnit).convert()
+    const value = 12345;
+    const originalUnit = DATA_UNIT.BIT;
+    const converted = DataUnitConverter.from(value, originalUnit).to(DATA_UNIT.BYTE).convert();
+    const convertedBack = DataUnitConverter.from(converted, DATA_UNIT.BYTE)
+      .to(originalUnit)
+      .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10) 
-  })
-  
+    expect(convertedBack).toBeCloseTo(value, 10);
+  });
+
   it('should correctly handle large number conversions', () => {
-    const result = DataUnitConverter
-      .from(1000000, DATA_UNIT.BIT)
-      .to(DATA_UNIT.BYTE)
-      .convert()
+    const result = DataUnitConverter.from(1000000, DATA_UNIT.BIT).to(DATA_UNIT.BYTE).convert();
 
-    expect(result).toBe(125000)
-  })
-  
+    expect(result).toBe(125000);
+  });
+
   describe('from', () => {
     it('should throw for invalid unit', () => {
-      expect(() => DataUnitConverter.from(1, 'INVALID' as any)).toThrow()
-    })
-  })
+      expect(() => DataUnitConverter.from(1, 'INVALID' as any)).toThrow();
+    });
+  });
 
   describe('to', () => {
     it('should throw for invalid unit', () => {
-      expect(() => DataUnitConverter.from(1, DATA_UNIT.BIT).to('INVALID' as any)).toThrow()
-    })
-  })
-  
+      expect(() => DataUnitConverter.from(1, DATA_UNIT.BIT).to('INVALID' as any)).toThrow();
+    });
+  });
+
   describe('edge cases', () => {
     it('should return 0 when converting 0 of any unit', () => {
-      const result = DataUnitConverter.from(0, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert()
+      const result = DataUnitConverter.from(0, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert();
 
-      expect(result).toBe(0)
-    })
-    
+      expect(result).toBe(0);
+    });
+
     it('should handle negative values', () => {
-      const result = DataUnitConverter.from(-2, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert()
+      const result = DataUnitConverter.from(-2, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert();
 
-      expect(result).toBe(-2)
-    }) 
-    
+      expect(result).toBe(-2);
+    });
+
     it('should return the same value when converting to the same unit', () => {
-      const result = DataUnitConverter.from(42, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert()
+      const result = DataUnitConverter.from(42, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert();
 
-      expect(result).toBe(42)
-    })
-  }) 
-})
-
+      expect(result).toBe(42);
+    });
+  });
+});

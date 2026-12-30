@@ -15,5 +15,5 @@ export const LENGTH_UNIT = Object.freeze({
   CHAIN: 'chain',
   FURLONG: 'furlong',
   MILE: 'mile',
-  LEAGUE: 'league'
+  LEAGUE: 'league',
 });

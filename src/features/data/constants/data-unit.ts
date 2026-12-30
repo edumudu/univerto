@@ -14,5 +14,5 @@ export const DATA_UNIT = Object.freeze({
   PETABYTE: 'petabyte',
   PEBIBYTE: 'pebibyte',
   EXABYTE: 'exabyte',
-  EXBIBYTE: 'exbibyte'
+  EXBIBYTE: 'exbibyte',
 });
