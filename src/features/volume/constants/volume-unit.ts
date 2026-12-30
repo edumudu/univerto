@@ -23,4 +23,6 @@ export const VOLUME_UNIT = Object.freeze({
   PINT: 'pint',
   QUART: 'quart',
   GALLON: 'gallon',
+  IMPERIAL_PINT: 'imperial_pint',
+  IMPERIAL_GALLON: 'imperial_gallon',
 });
