@@ -1,144 +1,42 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { VolumeUnitConverter } from './volume-unit-converter';
-import { VOLUME_UNIT } from '../constants/volume-unit';
+import { VOLUME_UNIT, type VolumeUnit } from '../constants/volume-unit';
+
+// Factors from NIST SP 811 Appendix B and NIST Handbook 44 Appendix C (US gallon = 231 cubic inches)
+const FACTORS: Record<VolumeUnit, Rational> = {
+  cubic_millimeter: new Rational(1, 1_000_000_000),
+  cubic_centimeter: new Rational(1, 1_000_000),
+  cubic_meter: new Rational(1, 1),
+  cubic_kilometer: new Rational(1_000_000_000, 1),
+  milliliter: new Rational(1, 1_000_000),
+  liter: new Rational(1, 1000),
+  kiloliter: new Rational(1, 1),
+  megaliter: new Rational(1000, 1),
+  gigaliter: new Rational(1_000_000, 1),
+  cubic_inch: Rational.fromNumber(16_387_064).divide(Rational.fromNumber(1_000_000_000_000)),
+  cubic_foot: Rational.fromNumber(28_316_846_592).divide(Rational.fromNumber(1_000_000_000_000)),
+  cubic_yard: Rational.fromNumber(764_554_857_984).divide(Rational.fromNumber(1_000_000_000_000)),
+  teaspoon: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(768_000_000_000_000)),
+  tablespoon: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(256_000_000_000_000)),
+  fluid_ounce: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(128_000_000_000_000)),
+  cup: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(16_000_000_000_000)),
+  pint: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(8_000_000_000_000)),
+  quart: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(4_000_000_000_000)),
+  gallon: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(1_000_000_000_000)),
+};
 
 describe('VolumeUnitConverter', () => {
-  it.each([
-    {
-      from: {
-        unit: VOLUME_UNIT.CUBIC_MILLIMETER,
-        quantity: 1000,
-      },
-      to: {
-        unit: VOLUME_UNIT.CUBIC_CENTIMETER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.MILLILITER,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.CUBIC_CENTIMETER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.LITER,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.MILLILITER,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.KILOLITER,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.LITER,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.CUBIC_METER,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.LITER,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.TABLESPOON,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.TEASPOON,
-        quantity: 3,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.FLUID_OUNCE,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.TABLESPOON,
-        quantity: 2,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.CUP,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.FLUID_OUNCE,
-        quantity: 8,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.PINT,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.CUP,
-        quantity: 2,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.QUART,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.PINT,
-        quantity: 2,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.GALLON,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.QUART,
-        quantity: 4,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.CUBIC_FOOT,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.CUBIC_INCH,
-        quantity: 1728,
-      },
-    },
-    {
-      from: {
-        unit: VOLUME_UNIT.CUBIC_YARD,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLUME_UNIT.CUBIC_FOOT,
-        quantity: 27,
-      },
-    },
-  ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
-    const result = VolumeUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
+  it.each(Object.entries(FACTORS) as [VolumeUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = VolumeUnitConverter.from(1, unit)
+        .to(VOLUME_UNIT.CUBIC_METER)
+        .convertToRational();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
-  });
+      expect(result).toEqual(factor);
+    },
+  );
 
   it('should return the original value when converting there and back', () => {
     const value = 12345;
@@ -148,7 +46,7 @@ describe('VolumeUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
+    expect(convertedBack).toBe(value);
   });
 
   it('should correctly handle large number conversions', () => {
@@ -160,44 +58,15 @@ describe('VolumeUnitConverter', () => {
   });
 
   it('should correctly convert between metric and imperial units', () => {
-    // 1 liter ≈ 0.264172 gallons
     const result = VolumeUnitConverter.from(1, VOLUME_UNIT.LITER).to(VOLUME_UNIT.GALLON).convert();
 
-    expect(result).toBeCloseTo(0.264172, 4);
+    expect(result * 3.785411784).toBeCloseTo(1, 12);
   });
 
   it('should correctly convert gallons to liters', () => {
-    // 1 gallon ≈ 3.78541 liters
     const result = VolumeUnitConverter.from(1, VOLUME_UNIT.GALLON).to(VOLUME_UNIT.LITER).convert();
 
-    expect(result).toBeCloseTo(3.78541, 4);
-  });
-
-  it('should correctly convert teaspoons to milliliters', () => {
-    // 1 tsp ≈ 4.929 ml
-    const result = VolumeUnitConverter.from(1, VOLUME_UNIT.TEASPOON)
-      .to(VOLUME_UNIT.MILLILITER)
-      .convert();
-
-    expect(result).toBeCloseTo(4.92892159375, 8);
-  });
-
-  it('should correctly convert cubic inches to cubic centimeters', () => {
-    // 1 in³ ≈ 16.387 cm³
-    const result = VolumeUnitConverter.from(1, VOLUME_UNIT.CUBIC_INCH)
-      .to(VOLUME_UNIT.CUBIC_CENTIMETER)
-      .convert();
-
-    expect(result).toBeCloseTo(16.387064, 6);
-  });
-
-  it('should correctly convert cubic meters to cubic feet', () => {
-    // 1 m³ ≈ 35.3147 ft³
-    const result = VolumeUnitConverter.from(1, VOLUME_UNIT.CUBIC_METER)
-      .to(VOLUME_UNIT.CUBIC_FOOT)
-      .convert();
-
-    expect(result).toBeCloseTo(35.3147, 3);
+    expect(result).toBe(3.785411784);
   });
 
   describe('from', () => {
@@ -237,33 +106,6 @@ describe('VolumeUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('cooking measurements', () => {
-    it('should correctly convert cooking measurements', () => {
-      // Common cooking conversions
-      expect(
-        VolumeUnitConverter.from(1, VOLUME_UNIT.CUP).to(VOLUME_UNIT.TABLESPOON).convert(),
-      ).toBeCloseTo(16, 10); // 1 cup = 16 tablespoons
-
-      expect(
-        VolumeUnitConverter.from(1, VOLUME_UNIT.TABLESPOON).to(VOLUME_UNIT.TEASPOON).convert(),
-      ).toBeCloseTo(3, 10); // 1 tablespoon = 3 teaspoons
-
-      expect(
-        VolumeUnitConverter.from(1, VOLUME_UNIT.PINT).to(VOLUME_UNIT.FLUID_OUNCE).convert(),
-      ).toBeCloseTo(16, 10); // 1 pint = 16 fluid ounces
-    });
-  });
-
-  describe('large scale conversions', () => {
-    it('should handle very large volumes', () => {
-      const result = VolumeUnitConverter.from(1, VOLUME_UNIT.CUBIC_KILOMETER)
-        .to(VOLUME_UNIT.GIGALITER)
-        .convert();
-
-      expect(result).toBeCloseTo(1000, 6); // 1 km³ = 1,000 Gl (1 km³ = 10^9 m³ = 10^12 L = 1,000 GL)
     });
   });
 });
