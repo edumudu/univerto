@@ -60,8 +60,28 @@ describe('SpeedUnitConverter', () => {
         quantity: 3600,
       },
       to: {
-        unit: SPEED_UNIT.INCH_PER_HOUR,
-        quantity: 3600,
+        unit: SPEED_UNIT.MILLIMETER_PER_HOUR,
+        quantity: 91_440,
+      }
+    },
+    {
+      from: {
+        unit: SPEED_UNIT.KNOT,
+        quantity: 1000,
+      },
+      to: {
+        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
+        quantity: 1852,
+      }
+    },
+    {
+      from: {
+        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
+        quantity: 1,
+      },
+      to: {
+        unit: SPEED_UNIT.MILLIMETER_PER_HOUR,
+        quantity: 1_000_000,
       }
     },
     {
@@ -219,7 +239,7 @@ describe('SpeedUnitConverter', () => {
         .to(SPEED_UNIT.MILLIMETER_PER_HOUR)
         .convert()
 
-      expect(result).toBeCloseTo(1097279, 0) // 1 ft/s ≈ 1,097,279 mm/h
+      expect(result).toBeCloseTo(1_097_280, 5)
     })
   })
 })
