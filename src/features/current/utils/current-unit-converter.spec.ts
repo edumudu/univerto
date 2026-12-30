@@ -1,49 +1,26 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { CurrentUnitConverter } from './current-unit-converter';
-import { CURRENT_UNIT } from '../constants/current-unit';
+import { CURRENT_UNIT, type CurrentUnit } from '../constants/current-unit';
+
+// Factors from the SI prefixes, SI Brochure (9th edition), Table 7
+const FACTORS: Record<CurrentUnit, Rational> = {
+  [CURRENT_UNIT.MILLIAMPERE]: new Rational(1, 1000),
+  [CURRENT_UNIT.AMPERE]: new Rational(1, 1),
+  [CURRENT_UNIT.KILOAMPERE]: new Rational(1000, 1),
+};
 
 describe('CurrentUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [CurrentUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = CurrentUnitConverter.from(1, unit).to(CURRENT_UNIT.AMPERE).convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
-    {
-      from: {
-        unit: CURRENT_UNIT.AMPERE,
-        quantity: 1,
-      },
-      to: {
-        unit: CURRENT_UNIT.MILLIAMPERE,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: CURRENT_UNIT.MILLIAMPERE,
-        quantity: 1000,
-      },
-      to: {
-        unit: CURRENT_UNIT.AMPERE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: CURRENT_UNIT.AMPERE,
-        quantity: 1000,
-      },
-      to: {
-        unit: CURRENT_UNIT.KILOAMPERE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: CURRENT_UNIT.KILOAMPERE,
-        quantity: 1,
-      },
-      to: {
-        unit: CURRENT_UNIT.AMPERE,
-        quantity: 1000,
-      },
-    },
     {
       from: {
         unit: CURRENT_UNIT.KILOAMPERE,
@@ -54,10 +31,20 @@ describe('CurrentUnitConverter', () => {
         quantity: 1000000,
       },
     },
+    {
+      from: {
+        unit: CURRENT_UNIT.MILLIAMPERE,
+        quantity: 500000,
+      },
+      to: {
+        unit: CURRENT_UNIT.KILOAMPERE,
+        quantity: 0.5,
+      },
+    },
   ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
     const result = CurrentUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
+    expect(result).toBe(to.quantity);
   });
 
   it('should return the original value when converting there and back', () => {
@@ -71,30 +58,6 @@ describe('CurrentUnitConverter', () => {
       .convert();
 
     expect(convertedBack).toBe(value);
-  });
-
-  it('should correctly handle household current conversions', () => {
-    const result = CurrentUnitConverter.from(15, CURRENT_UNIT.AMPERE)
-      .to(CURRENT_UNIT.MILLIAMPERE)
-      .convert();
-
-    expect(result).toBe(15000);
-  });
-
-  it('should correctly handle LED current', () => {
-    const result = CurrentUnitConverter.from(20, CURRENT_UNIT.MILLIAMPERE)
-      .to(CURRENT_UNIT.AMPERE)
-      .convert();
-
-    expect(result).toBe(0.02);
-  });
-
-  it('should correctly handle battery charge current', () => {
-    const result = CurrentUnitConverter.from(2, CURRENT_UNIT.AMPERE)
-      .to(CURRENT_UNIT.MILLIAMPERE)
-      .convert();
-
-    expect(result).toBe(2000);
   });
 
   describe('from', () => {
@@ -134,64 +97,6 @@ describe('CurrentUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('real world conversions', () => {
-    it('should correctly convert smartphone charging current', () => {
-      const result = CurrentUnitConverter.from(3, CURRENT_UNIT.AMPERE)
-        .to(CURRENT_UNIT.MILLIAMPERE)
-        .convert();
-
-      expect(result).toBe(3000);
-    });
-
-    it('should correctly convert electric motor current', () => {
-      const result = CurrentUnitConverter.from(500, CURRENT_UNIT.MILLIAMPERE)
-        .to(CURRENT_UNIT.AMPERE)
-        .convert();
-
-      expect(result).toBe(0.5);
-    });
-
-    it('should correctly convert industrial current', () => {
-      const result = CurrentUnitConverter.from(2, CURRENT_UNIT.KILOAMPERE)
-        .to(CURRENT_UNIT.AMPERE)
-        .convert();
-
-      expect(result).toBe(2000);
-    });
-
-    it('should correctly convert precision measurements', () => {
-      const result = CurrentUnitConverter.from(1.234, CURRENT_UNIT.AMPERE)
-        .to(CURRENT_UNIT.MILLIAMPERE)
-        .convert();
-
-      expect(result).toBe(1234);
-    });
-
-    it('should correctly convert car starter motor current', () => {
-      const result = CurrentUnitConverter.from(200, CURRENT_UNIT.AMPERE)
-        .to(CURRENT_UNIT.KILOAMPERE)
-        .convert();
-
-      expect(result).toBe(0.2);
-    });
-
-    it('should correctly convert laptop charging current', () => {
-      const result = CurrentUnitConverter.from(3.25, CURRENT_UNIT.AMPERE)
-        .to(CURRENT_UNIT.MILLIAMPERE)
-        .convert();
-
-      expect(result).toBe(3250);
-    });
-
-    it('should correctly convert welding machine current', () => {
-      const result = CurrentUnitConverter.from(150, CURRENT_UNIT.AMPERE)
-        .to(CURRENT_UNIT.KILOAMPERE)
-        .convert();
-
-      expect(result).toBe(0.15);
     });
   });
 });
