@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.7](https://github.com/edumudu/univerto/compare/v0.4.6...v0.4.7) (2026-12-30)
+
+
+### Bug Fixes
+
+* **core:** throw on units named like object methods ([#13](https://github.com/edumudu/univerto/issues/13)) ([e715a69](https://github.com/edumudu/univerto/commit/e715a69f6dd2fab5b7e5fed43da08da2af4d8270))
+* **mass:** build factors from integers ([#14](https://github.com/edumudu/univerto/issues/14)) ([985b474](https://github.com/edumudu/univerto/commit/985b474aa784d24f7375d21a94d11d0a448ecf9e))
+* **speed:** use exact factors for knot, in/h, mm/h and km/h ([#12](https://github.com/edumudu/univerto/issues/12)) ([a7c8572](https://github.com/edumudu/univerto/commit/a7c8572b1c8b29e1709dcc5381dafdecf0009038))
+
 ## [0.4.6](https://github.com/edumudu/univerto/compare/v0.4.5...v0.4.6) (2026-11-25)
 
 
