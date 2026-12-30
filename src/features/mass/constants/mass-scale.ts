@@ -7,8 +7,8 @@ const GRAM = new Rational(1, 1);
 
 const MICROGRAM = scaleUnit(GRAM, 1, 1e6);
 const MILLIGRAM = scaleUnit(GRAM, 1, 1e3);
-const KILOGRAM = scaleUnit(GRAM, 1, 1e-3);
-const METRIC_TON = scaleUnit(KILOGRAM, 1, 1e-3);
+const KILOGRAM = scaleUnit(GRAM, 1_000);
+const METRIC_TON = scaleUnit(KILOGRAM, 1_000);
 
 const OUNCE = scaleUnit(GRAM, 28349523125, 1e9);
 const POUND = scaleUnit(OUNCE, 16) 
