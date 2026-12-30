@@ -80,6 +80,36 @@ describe('AreaUnitConverter', () => {
     expect(result).toBeCloseTo(to.quantity, 10);
   });
 
+  it.each([
+    {
+      from: {
+        unit: AREA_UNIT.ACRE,
+        quantity: 5,
+      },
+      to: {
+        unit: AREA_UNIT.SQUARE_FOOT,
+        quantity: 217_800,
+      },
+    },
+    {
+      from: {
+        unit: AREA_UNIT.SQUARE_MILE,
+        quantity: 1,
+      },
+      to: {
+        unit: AREA_UNIT.SQUARE_FOOT,
+        quantity: 27_878_400,
+      },
+    },
+  ])(
+    'should convert "$from.quantity" $from.unit to exactly "$to.quantity" $to.unit',
+    ({ from, to }) => {
+      const result = AreaUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
+
+      expect(result).toBe(to.quantity);
+    },
+  );
+
   it('should return the original value when converting there and back', () => {
     const value = 12345;
     const originalUnit = AREA_UNIT.SQUARE_MILLIMETER;
