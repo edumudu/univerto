@@ -138,7 +138,7 @@ Bit, Kilobit, Megabit, Gigabit, Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Pe
 import { VOLTAGE_UNIT, VoltageUnitConverter } from 'univerto/voltage';
 ```
 
-Millivolt, Volt, Kilovolt, Megavolt
+Microvolt, Millivolt, Volt, Kilovolt, Megavolt
 
 **Current**
 

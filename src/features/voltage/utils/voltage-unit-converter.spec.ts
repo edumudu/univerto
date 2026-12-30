@@ -5,6 +5,7 @@ import { VOLTAGE_UNIT, type VoltageUnit } from '../constants/voltage-unit';
 
 // Factors from the SI prefixes, SI Brochure (9th edition), Table 7
 const FACTORS: Record<VoltageUnit, Rational> = {
+  [VOLTAGE_UNIT.MICROVOLT]: new Rational(1, 1_000_000),
   [VOLTAGE_UNIT.MILLIVOLT]: new Rational(1, 1000),
   [VOLTAGE_UNIT.VOLT]: new Rational(1, 1),
   [VOLTAGE_UNIT.KILOVOLT]: new Rational(1000, 1),
