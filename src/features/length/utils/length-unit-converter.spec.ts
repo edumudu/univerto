@@ -1,8 +1,37 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { LengthUnitConverter } from './length-unit-converter';
-import { LENGTH_UNIT } from '../constants/length-unit';
+import { LENGTH_UNIT, type LengthUnit } from '../constants/length-unit';
+
+// Factors from NIST Handbook 44 (2026), Appendix C
+const FACTORS: Record<LengthUnit, Rational> = {
+  nanometer: new Rational(1, 1_000_000_000),
+  micrometer: new Rational(1, 1_000_000),
+  millimeter: new Rational(1, 1000),
+  centimeter: new Rational(1, 100),
+  meter: new Rational(1, 1),
+  kilometer: new Rational(1000, 1),
+
+  inch: Rational.fromNumber(254).divide(Rational.fromNumber(10_000)),
+  hand: Rational.fromNumber(1016).divide(Rational.fromNumber(10_000)),
+  foot: Rational.fromNumber(3048).divide(Rational.fromNumber(10_000)),
+  yard: Rational.fromNumber(9144).divide(Rational.fromNumber(10_000)),
+  chain: Rational.fromNumber(201_168).divide(Rational.fromNumber(10_000)),
+  furlong: Rational.fromNumber(201_168).divide(Rational.fromNumber(1000)),
+  mile: Rational.fromNumber(1_609_344).divide(Rational.fromNumber(1000)),
+  league: Rational.fromNumber(4_828_032).divide(Rational.fromNumber(1000)),
+};
 
 describe('LengthUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [LengthUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = LengthUnitConverter.from(1, unit).to(LENGTH_UNIT.METER).convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
     {
       from: {
@@ -24,26 +53,6 @@ describe('LengthUnitConverter', () => {
         quantity: 0.1,
       },
     },
-    {
-      from: {
-        unit: LENGTH_UNIT.CENTIMETER,
-        quantity: 100,
-      },
-      to: {
-        unit: LENGTH_UNIT.METER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: LENGTH_UNIT.METER,
-        quantity: 1,
-      },
-      to: {
-        unit: LENGTH_UNIT.KILOMETER,
-        quantity: 0.001,
-      },
-    },
   ])('should convert "$from.quantity" $from.unit to to "$to.quantity" $to.unit', ({ from, to }) => {
     const result = LengthUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
@@ -60,15 +69,7 @@ describe('LengthUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle large number conversions', () => {
-    const result = LengthUnitConverter.from(1000000, LENGTH_UNIT.NANOMETER)
-      .to(LENGTH_UNIT.MILLIMETER)
-      .convert();
-
-    expect(result).toBe(1);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -87,19 +88,17 @@ describe('LengthUnitConverter', () => {
 
   describe('edge cases', () => {
     it('should return 0 when converting 0 of any unit', () => {
-      const result = LengthUnitConverter.from(0, LENGTH_UNIT.NANOMETER)
-        .to(LENGTH_UNIT.NANOMETER)
+      const result = LengthUnitConverter.from(0, LENGTH_UNIT.MILE)
+        .to(LENGTH_UNIT.KILOMETER)
         .convert();
 
       expect(result).toBe(0);
     });
 
     it('should handle negative values', () => {
-      const result = LengthUnitConverter.from(-2, LENGTH_UNIT.NANOMETER)
-        .to(LENGTH_UNIT.NANOMETER)
-        .convert();
+      const result = LengthUnitConverter.from(-2, LENGTH_UNIT.FOOT).to(LENGTH_UNIT.INCH).convert();
 
-      expect(result).toBe(-2);
+      expect(result).toBe(-24);
     });
 
     it('should return the same value when converting to the same unit', () => {
