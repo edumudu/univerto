@@ -2,10 +2,10 @@ import { Rational } from '~/features/core/utils/rational';
 
 export function createPreciseConverter<S extends Record<string, Rational>, Unit extends keyof S>(scale: S) {
   function from(fromQuantity: number, fromUnit: Unit) {
-    if (scale[fromUnit] === undefined) throw new Error(`Invalid "from" unit "${fromUnit.toString()}"`)
+    if (!Object.hasOwn(scale, fromUnit)) throw new Error(`Invalid "from" unit "${fromUnit.toString()}"`)
 
     function to(targetUnit: Unit) {
-      if (scale[targetUnit] === undefined) throw new Error(`Invalid "to" unit "${targetUnit.toString()}"`)
+      if (!Object.hasOwn(scale, targetUnit)) throw new Error(`Invalid "to" unit "${targetUnit.toString()}"`)
 
       function convertToRational() {
         const from = scale[fromUnit];
