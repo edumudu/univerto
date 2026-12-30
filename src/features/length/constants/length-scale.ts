@@ -1,9 +1,9 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { LengthUnit } from './length-unit'
+import type { LengthUnit } from './length-unit';
 import { LENGTH_UNIT } from './length-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
-const METER = new Rational(1, 1); 
+const METER = new Rational(1, 1);
 
 const MILLIMETER = scaleUnit(METER, 1, 1e3);
 const MICROMETER = scaleUnit(MILLIMETER, 1, 1e3);

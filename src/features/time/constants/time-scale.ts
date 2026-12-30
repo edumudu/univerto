@@ -1,5 +1,5 @@
 import { scaleUnit } from '~/features/core/utils/scale-unit';
-import type { TimeUnit } from './time-unit'
+import type { TimeUnit } from './time-unit';
 import { TIME_UNIT } from './time-unit';
 import { Rational } from '~/features/core/utils/rational';
 

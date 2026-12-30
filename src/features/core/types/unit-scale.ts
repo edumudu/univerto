@@ -1,4 +1,4 @@
 export type UnitScale = {
-  base: number
-  exponent: number
-}
+  base: number;
+  exponent: number;
+};

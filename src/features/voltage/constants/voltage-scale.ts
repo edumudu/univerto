@@ -1,5 +1,5 @@
 import { Rational } from '~/features/core/utils/rational';
-import type { VoltageUnit } from './voltage-unit'
+import type { VoltageUnit } from './voltage-unit';
 import { VOLTAGE_UNIT } from './voltage-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
@@ -11,7 +11,7 @@ const MEGAVOLT = scaleUnit(KILOVOLT, 1e3);
 
 export const voltageScale: Record<VoltageUnit, Rational> = {
   [VOLTAGE_UNIT.MILLIVOLT]: MILLIVOLT,
-  [VOLTAGE_UNIT.VOLT]:      VOLT,
-  [VOLTAGE_UNIT.KILOVOLT]:  KILOVOLT,
-  [VOLTAGE_UNIT.MEGAVOLT]:  MEGAVOLT,
+  [VOLTAGE_UNIT.VOLT]: VOLT,
+  [VOLTAGE_UNIT.KILOVOLT]: KILOVOLT,
+  [VOLTAGE_UNIT.MEGAVOLT]: MEGAVOLT,
 };

@@ -5,4 +5,3 @@ export const CURRENT_UNIT = Object.freeze({
   AMPERE: 'ampere',
   KILOAMPERE: 'kiloampere',
 });
-
