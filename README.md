@@ -33,7 +33,20 @@ const milliseconds = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
   .to(TIME_UNIT.MILLISECOND)
   .convert();
 
-console.log(milliseconds); // 3_600_000
+console.log(milliseconds); // 3600000
+```
+
+Unit names also work as plain strings, with the same type safety:
+
+```ts
+import { TimeUnitConverter } from 'univerto/time';
+
+const milliseconds = TimeUnitConverter.from(1, 'hour').to('millisecond').convert();
+
+console.log(milliseconds); // 3600000
+
+// Type error: 'meter' is not a time unit
+// TimeUnitConverter.from(1, 'meter')
 ```
 
 Or you can get the fraction to be able to pass it to your lib of choice do the final math
@@ -60,7 +73,7 @@ const fraction = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
 
 const result = new Decimal(fraction.numerator).div(fraction.denominator);
 
-console.log(result.toString()); // "3_600_000"
+console.log(result.toString()); // 3600000
 ```
 
 #### Precision
@@ -72,7 +85,7 @@ If you need maximum precision, use integer inputs and `convertToFraction()`. `co
 - **Type-safe**: Ensures only valid units are used.
 - **Fluent API**: Chainable methods for easy conversion.
 - **Zero dependencies**: Lightweight and easy to include in any project.
-- **Precise calculations**: The lib represents the numbers as fractions internally to avoid floating point insistencies
+- **Fraction-based calculations**: Values are kept as a numerator and a denominator, both JavaScript numbers, and divided once at the end.
 
 ### Supported Units
 
@@ -155,6 +168,16 @@ import { FREQUENCY_UNIT, FrequencyUnitConverter } from 'univerto/frequency';
 ```
 
 Millihertz, Hertz, Kilohertz, Megahertz, Gigahertz, Terahertz, RPM (revolutions per minute), Degree per second
+
+### Unit definitions
+
+Some unit names have more than one meaning. These are the definitions used here:
+
+- **Month and year**: a month is 30 days and a year is 365 days, so 12 months (360 days) is not 1 year.
+- **Pint, quart, gallon, cup, fluid ounce, tablespoon and teaspoon**: US customary units, not imperial.
+- **Kilobyte and kibibyte**: a kilobyte is 1000 bytes and a kibibyte is 1024 bytes. The larger data units follow the same pattern.
+- **League**: 3 statute miles.
+- **RPM and degree per second**: converted as turns per second, so 60 rpm and 360 degrees per second are both 1 hertz.
 
 ### Inspiration
 
