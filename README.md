@@ -63,6 +63,10 @@ const result = new Decimal(fraction.numerator).div(fraction.denominator)
 console.log(result.toString()) // "3_600_000"
 ```
 
+#### Precision
+
+If you need maximum precision, use integer inputs and `convertToFraction()`. `convert()` returns a regular JavaScript number, so its result may be rounded.
+
 ### Features
 
 * **Type-safe**: Ensures only valid units are used.

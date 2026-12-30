@@ -5,12 +5,12 @@ import { scaleUnit } from '~/features/core/utils/scale-unit';
 
 const METER_PER_SECOND = new Rational(1, 1);
   
-const KILOMETER_PER_HOUR = scaleUnit(METER_PER_SECOND, 1, 3.6); 
+const KILOMETER_PER_HOUR = scaleUnit(METER_PER_SECOND, 10, 36); 
 const MILE_PER_HOUR = scaleUnit(METER_PER_SECOND, 44704, 1e5); 
-const KNOT = scaleUnit(METER_PER_SECOND, 514444, 1e6); 
+const KNOT = scaleUnit(METER_PER_SECOND, 1852, 3600); 
 const FOOT_PER_SECOND = scaleUnit(METER_PER_SECOND, 3048, 1e4); 
-const INCH_PER_HOUR = scaleUnit(METER_PER_SECOND, 70556, 1e10); 
-const MILLIMETER_PER_HOUR = scaleUnit(METER_PER_SECOND, 277778, 1e12); 
+const INCH_PER_HOUR = scaleUnit(METER_PER_SECOND, 254, 36_000_000); 
+const MILLIMETER_PER_HOUR = scaleUnit(METER_PER_SECOND, 1, 3_600_000); 
 
 export const speedScale: Record<SpeedUnit, Rational> = {
   [SPEED_UNIT.METER_PER_SECOND]: METER_PER_SECOND,
