@@ -1,39 +1,34 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { TimeUnitConverter } from './time-unit-converter';
-import { TIME_UNIT } from '../constants/time-unit';
+import { TIME_UNIT, type TimeUnit } from '../constants/time-unit';
+
+// Factors from NIST SP 811, Appendix B.9; week, month (30 days) and decade are multiples of its day and year
+const FACTORS: Record<TimeUnit, Rational> = {
+  nanosecond: new Rational(1, 1_000_000),
+  microsecond: new Rational(1, 1000),
+  millisecond: new Rational(1, 1),
+  second: new Rational(1000, 1),
+  minute: new Rational(60_000, 1),
+  hour: new Rational(3_600_000, 1),
+  day: new Rational(86_400_000, 1),
+  week: new Rational(604_800_000, 1),
+  month: new Rational(2_592_000_000, 1),
+  year: new Rational(31_536_000_000, 1),
+  decade: new Rational(315_360_000_000, 1),
+};
 
 describe('TimeUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [TimeUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = TimeUnitConverter.from(1, unit).to(TIME_UNIT.MILLISECOND).convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
-    {
-      from: {
-        unit: TIME_UNIT.DECADE,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.YEAR,
-        quantity: 10,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.HOUR,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.MILLISECOND,
-        quantity: 1000 * 60 * 60,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.MILLISECOND,
-        quantity: 1000 * 60 * 60,
-      },
-      to: {
-        unit: TIME_UNIT.HOUR,
-        quantity: 1,
-      },
-    },
     {
       from: {
         unit: TIME_UNIT.SECOND,
@@ -42,46 +37,6 @@ describe('TimeUnitConverter', () => {
       to: {
         unit: TIME_UNIT.HOUR,
         quantity: 0.0002777777777777778,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.MILLISECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.MICROSECOND,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.MILLISECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.NANOSECOND,
-        quantity: 1_000_000,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.MICROSECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.NANOSECOND,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: TIME_UNIT.SECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: TIME_UNIT.NANOSECOND,
-        quantity: 1_000_000_000,
       },
     },
     {
@@ -110,7 +65,7 @@ describe('TimeUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
+    expect(convertedBack).toBe(value);
   });
 
   it('should correctly handle transitional overflow during conversion', () => {
@@ -118,7 +73,7 @@ describe('TimeUnitConverter', () => {
       .to(TIME_UNIT.YEAR)
       .convert();
 
-    expect(result).toBeCloseTo(Number.MAX_SAFE_INTEGER, 2);
+    expect(result).toBe(Number.MAX_SAFE_INTEGER);
   });
 
   describe('from', () => {
