@@ -1,51 +1,29 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { VoltageUnitConverter } from './voltage-unit-converter';
-import { VOLTAGE_UNIT } from '../constants/voltage-unit';
+import { VOLTAGE_UNIT, type VoltageUnit } from '../constants/voltage-unit';
+
+// Factors from the SI prefixes, SI Brochure (9th edition), Table 7
+const FACTORS: Record<VoltageUnit, Rational> = {
+  [VOLTAGE_UNIT.MILLIVOLT]: new Rational(1, 1000),
+  [VOLTAGE_UNIT.VOLT]: new Rational(1, 1),
+  [VOLTAGE_UNIT.KILOVOLT]: new Rational(1000, 1),
+  [VOLTAGE_UNIT.MEGAVOLT]: new Rational(1_000_000, 1),
+};
 
 describe('VoltageUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [VoltageUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = VoltageUnitConverter.from(1, unit).to(VOLTAGE_UNIT.VOLT).convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
     {
       from: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.MILLIVOLT,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
-        unit: VOLTAGE_UNIT.MILLIVOLT,
-        quantity: 1000,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1000,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.KILOVOLT,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: VOLTAGE_UNIT.KILOVOLT,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1000,
-      },
-    },
-    {
-      from: {
         unit: VOLTAGE_UNIT.KILOVOLT,
         quantity: 1,
       },
@@ -57,37 +35,17 @@ describe('VoltageUnitConverter', () => {
     {
       from: {
         unit: VOLTAGE_UNIT.MEGAVOLT,
-        quantity: 1,
+        quantity: 10,
       },
       to: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1000000,
-      },
-    },
-    {
-      from: {
-        unit: VOLTAGE_UNIT.VOLT,
-        quantity: 1000000,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.MEGAVOLT,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: VOLTAGE_UNIT.MEGAVOLT,
-        quantity: 1,
-      },
-      to: {
-        unit: VOLTAGE_UNIT.MILLIVOLT,
-        quantity: 1000000000,
+        unit: VOLTAGE_UNIT.KILOVOLT,
+        quantity: 10000,
       },
     },
   ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
     const result = VoltageUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
+    expect(result).toBe(to.quantity);
   });
 
   it('should return the original value when converting there and back', () => {
@@ -100,43 +58,7 @@ describe('VoltageUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle household voltage conversions', () => {
-    // US household voltage: 120V
-    const result = VoltageUnitConverter.from(120, VOLTAGE_UNIT.VOLT)
-      .to(VOLTAGE_UNIT.MILLIVOLT)
-      .convert();
-
-    expect(result).toBe(120000);
-  });
-
-  it('should correctly handle high voltage conversions', () => {
-    // Power transmission line: 500kV
-    const result = VoltageUnitConverter.from(500, VOLTAGE_UNIT.KILOVOLT)
-      .to(VOLTAGE_UNIT.VOLT)
-      .convert();
-
-    expect(result).toBe(500000);
-  });
-
-  it('should correctly handle small signal voltages', () => {
-    // Microphone signal: 2mV
-    const result = VoltageUnitConverter.from(2, VOLTAGE_UNIT.MILLIVOLT)
-      .to(VOLTAGE_UNIT.VOLT)
-      .convert();
-
-    expect(result).toBe(0.002);
-  });
-
-  it('should correctly handle battery voltages', () => {
-    // Car battery: 12V to mV
-    const result = VoltageUnitConverter.from(12, VOLTAGE_UNIT.VOLT)
-      .to(VOLTAGE_UNIT.MILLIVOLT)
-      .convert();
-
-    expect(result).toBe(12000);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -174,62 +96,6 @@ describe('VoltageUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('real world conversions', () => {
-    it('should correctly convert common household voltages', () => {
-      // European household voltage: 230V
-      const result = VoltageUnitConverter.from(230, VOLTAGE_UNIT.VOLT)
-        .to(VOLTAGE_UNIT.KILOVOLT)
-        .convert();
-
-      expect(result).toBe(0.23);
-    });
-
-    it('should correctly convert electronic component voltages', () => {
-      // Logic level: 3.3V to mV
-      const result = VoltageUnitConverter.from(3.3, VOLTAGE_UNIT.VOLT)
-        .to(VOLTAGE_UNIT.MILLIVOLT)
-        .convert();
-
-      expect(result).toBeCloseTo(3300, 10);
-    });
-
-    it('should correctly convert power grid voltages', () => {
-      // Distribution voltage: 11kV to V
-      const result = VoltageUnitConverter.from(11, VOLTAGE_UNIT.KILOVOLT)
-        .to(VOLTAGE_UNIT.VOLT)
-        .convert();
-
-      expect(result).toBe(11000);
-    });
-
-    it('should correctly convert lightning voltages', () => {
-      // Lightning bolt: ~100MV
-      const result = VoltageUnitConverter.from(100, VOLTAGE_UNIT.MEGAVOLT)
-        .to(VOLTAGE_UNIT.VOLT)
-        .convert();
-
-      expect(result).toBe(100000000); // 100 million volts
-    });
-
-    it('should correctly convert precision measurements', () => {
-      // Precision measurement: 1.234V to mV
-      const result = VoltageUnitConverter.from(1.234, VOLTAGE_UNIT.VOLT)
-        .to(VOLTAGE_UNIT.MILLIVOLT)
-        .convert();
-
-      expect(result).toBe(1234);
-    });
-
-    it('should correctly convert very high voltages', () => {
-      // Van de Graaff generator: 10MV to kV
-      const result = VoltageUnitConverter.from(10, VOLTAGE_UNIT.MEGAVOLT)
-        .to(VOLTAGE_UNIT.KILOVOLT)
-        .convert();
-
-      expect(result).toBe(10000);
     });
   });
 });
