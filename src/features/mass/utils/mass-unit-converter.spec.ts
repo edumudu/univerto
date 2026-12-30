@@ -89,6 +89,33 @@ describe('MassUnitConverter', () => {
 
     expect(result).toBeCloseTo(to.quantity, 10)
   })
+
+  it.each([
+    {
+      from: {
+        unit: MASS_UNIT.METRIC_TON,
+        quantity: 1,
+      },
+      to: {
+        unit: MASS_UNIT.KILOGRAM,
+        quantity: 1000,
+      }
+    },
+    {
+      from: {
+        unit: MASS_UNIT.MICROGRAM,
+        quantity: 100,
+      },
+      to: {
+        unit: MASS_UNIT.KILOGRAM,
+        quantity: 1e-7,
+      }
+    },
+  ])('should convert "$from.quantity" $from.unit to exactly "$to.quantity" $to.unit', ({from, to}) => {
+    const result = MassUnitConverter.from(from.quantity, from.unit).to(to.unit).convert()
+
+    expect(result).toBe(to.quantity)
+  })
   
   it('should return the original value when converting there and back', () => {
     const value = 12345
