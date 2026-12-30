@@ -23,15 +23,12 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true,
-
-    /* Absolute imports */
-    "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"],
+      "~/*": ["./src/*"]
     },
 
     "declaration": true,
-    "declarationMap": true,
+    "declarationMap": true
   },
   "include": ["src"]
 }

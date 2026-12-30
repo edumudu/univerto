@@ -21,9 +21,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": [
-    "tsdown.config.ts",
-    "vitest.config.ts",
-    "*.spec.ts"
-  ]
+  "include": ["tsdown.config.ts", "vitest.config.ts", "*.spec.ts"]
 }
