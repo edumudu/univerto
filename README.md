@@ -82,7 +82,7 @@ If you need maximum precision, use integer inputs and `convertToFraction()`. `co
 import { LENGTH_UNIT, LengthUnitConverter } from 'univerto/length';
 ```
 
-Nanometer, Micrometer, Millimeter, Centimeter, Meter, Kilometer, Inch, Hand, Foot, Yard, Chain, Furlong, Mile, League
+Nanometer, Micrometer, Millimeter, Centimeter, Meter, Kilometer, Inch, Hand, Foot, Yard, Chain, Furlong, Mile, League, Nautical mile
 
 **Area**
 
