@@ -90,7 +90,7 @@ Nanometer, Micrometer, Millimeter, Centimeter, Meter, Kilometer, Inch, Hand, Foo
 import { AREA_UNIT, AreaUnitConverter } from 'univerto/area';
 ```
 
-Square millimeter, Square centimeter, Square meter, Hectare, Square kilometer, Square inch, Square foot, Acre, Square mile
+Square millimeter, Square centimeter, Square meter, Hectare, Square kilometer, Square inch, Square foot, Square yard, Acre, Square mile
 
 **Volume**
 

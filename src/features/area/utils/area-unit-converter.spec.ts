@@ -12,6 +12,7 @@ const FACTORS: Record<AreaUnit, Rational> = {
   [AREA_UNIT.SQUARE_KILOMETER]: new Rational(1_000_000, 1),
   [AREA_UNIT.SQUARE_INCH]: Rational.fromNumber(64_516).divide(Rational.fromNumber(100_000_000)),
   [AREA_UNIT.SQUARE_FOOT]: Rational.fromNumber(9_290_304).divide(Rational.fromNumber(100_000_000)),
+  [AREA_UNIT.SQUARE_YARD]: Rational.fromNumber(83_612_736).divide(Rational.fromNumber(100_000_000)),
   [AREA_UNIT.ACRE]: Rational.fromNumber(40_468_564_224).divide(Rational.fromNumber(10_000_000)),
   [AREA_UNIT.SQUARE_MILE]: Rational.fromNumber(2_589_988_110_336).divide(
     Rational.fromNumber(1_000_000),
