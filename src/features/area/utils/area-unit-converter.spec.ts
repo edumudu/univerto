@@ -1,84 +1,32 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { AreaUnitConverter } from './area-unit-converter';
-import { AREA_UNIT } from '../constants/area-unit';
+import { AREA_UNIT, type AreaUnit } from '../constants/area-unit';
+
+// Factors from NIST Handbook 44, Appendix C
+const FACTORS: Record<AreaUnit, Rational> = {
+  [AREA_UNIT.SQUARE_MILLIMETER]: new Rational(1, 1_000_000),
+  [AREA_UNIT.SQUARE_CENTIMETER]: new Rational(1, 10_000),
+  [AREA_UNIT.SQUARE_METER]: new Rational(1, 1),
+  [AREA_UNIT.HECTARE]: new Rational(10_000, 1),
+  [AREA_UNIT.SQUARE_KILOMETER]: new Rational(1_000_000, 1),
+  [AREA_UNIT.SQUARE_INCH]: Rational.fromNumber(64_516).divide(Rational.fromNumber(100_000_000)),
+  [AREA_UNIT.SQUARE_FOOT]: Rational.fromNumber(9_290_304).divide(Rational.fromNumber(100_000_000)),
+  [AREA_UNIT.ACRE]: Rational.fromNumber(40_468_564_224).divide(Rational.fromNumber(10_000_000)),
+  [AREA_UNIT.SQUARE_MILE]: Rational.fromNumber(2_589_988_110_336).divide(
+    Rational.fromNumber(1_000_000),
+  ),
+};
 
 describe('AreaUnitConverter', () => {
-  it.each([
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_MILLIMETER,
-        quantity: 100,
-      },
-      to: {
-        unit: AREA_UNIT.SQUARE_CENTIMETER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_CENTIMETER,
-        quantity: 10000,
-      },
-      to: {
-        unit: AREA_UNIT.SQUARE_METER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_METER,
-        quantity: 10000,
-      },
-      to: {
-        unit: AREA_UNIT.HECTARE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_METER,
-        quantity: 1000000,
-      },
-      to: {
-        unit: AREA_UNIT.SQUARE_KILOMETER,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_FOOT,
-        quantity: 144,
-      },
-      to: {
-        unit: AREA_UNIT.SQUARE_INCH,
-        quantity: 20736,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.ACRE,
-        quantity: 1,
-      },
-      to: {
-        unit: AREA_UNIT.SQUARE_FOOT,
-        quantity: 43560,
-      },
-    },
-    {
-      from: {
-        unit: AREA_UNIT.SQUARE_MILE,
-        quantity: 1,
-      },
-      to: {
-        unit: AREA_UNIT.ACRE,
-        quantity: 640,
-      },
-    },
-  ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
-    const result = AreaUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
+  it.each(Object.entries(FACTORS) as [AreaUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = AreaUnitConverter.from(1, unit).to(AREA_UNIT.SQUARE_METER).convertToRational();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
-  });
+      expect(result).toEqual(factor);
+    },
+  );
 
   it.each([
     {
@@ -120,49 +68,7 @@ describe('AreaUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle large number conversions', () => {
-    const result = AreaUnitConverter.from(1000000, AREA_UNIT.SQUARE_MILLIMETER)
-      .to(AREA_UNIT.SQUARE_METER)
-      .convert();
-
-    expect(result).toBeCloseTo(1, 10); // 1,000,000 mm² = 1 m²
-  });
-
-  it('should correctly convert between metric and imperial units', () => {
-    // 1 square meter ≈ 10.7639 square feet
-    const result = AreaUnitConverter.from(1, AREA_UNIT.SQUARE_METER)
-      .to(AREA_UNIT.SQUARE_FOOT)
-      .convert();
-
-    expect(result).toBeCloseTo(10.7639, 3);
-  });
-
-  it('should correctly convert square inches to square centimeters', () => {
-    // 1 square inch = 6.4516 square centimeters
-    const result = AreaUnitConverter.from(1, AREA_UNIT.SQUARE_INCH)
-      .to(AREA_UNIT.SQUARE_CENTIMETER)
-      .convert();
-
-    expect(result).toBeCloseTo(6.4516, 4);
-  });
-
-  it('should correctly convert hectares to acres', () => {
-    // 1 hectare ≈ 2.47105 acres
-    const result = AreaUnitConverter.from(1, AREA_UNIT.HECTARE).to(AREA_UNIT.ACRE).convert();
-
-    expect(result).toBeCloseTo(2.47105, 4);
-  });
-
-  it('should correctly convert square kilometers to square miles', () => {
-    // 1 square kilometer ≈ 0.386102 square miles
-    const result = AreaUnitConverter.from(1, AREA_UNIT.SQUARE_KILOMETER)
-      .to(AREA_UNIT.SQUARE_MILE)
-      .convert();
-
-    expect(result).toBeCloseTo(0.386102, 5);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -202,36 +108,6 @@ describe('AreaUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('real world conversions', () => {
-    it('should correctly convert common area measurements', () => {
-      // A standard football field is about 1.32 acres
-      const footballFieldInSqFt = 57600; // 120 yards × 53.33 yards × 9 sq ft/sq yard
-      const result = AreaUnitConverter.from(footballFieldInSqFt, AREA_UNIT.SQUARE_FOOT)
-        .to(AREA_UNIT.ACRE)
-        .convert();
-
-      expect(result).toBeCloseTo(1.32, 2);
-    });
-
-    it('should convert property sizes correctly', () => {
-      // A quarter acre lot
-      const result = AreaUnitConverter.from(0.25, AREA_UNIT.ACRE)
-        .to(AREA_UNIT.SQUARE_FOOT)
-        .convert();
-
-      expect(result).toBeCloseTo(10890, 0); // 43,560 / 4
-    });
-
-    it('should convert large areas correctly', () => {
-      // Rhode Island is about 1,214 square miles
-      const result = AreaUnitConverter.from(1214, AREA_UNIT.SQUARE_MILE)
-        .to(AREA_UNIT.SQUARE_KILOMETER)
-        .convert();
-
-      expect(result).toBeCloseTo(3144, 0);
     });
   });
 });
