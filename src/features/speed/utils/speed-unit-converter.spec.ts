@@ -1,59 +1,32 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { SpeedUnitConverter } from './speed-unit-converter';
-import { SPEED_UNIT } from '../constants/speed-unit';
+import { SPEED_UNIT, type SpeedUnit } from '../constants/speed-unit';
+
+// Factors from NIST Handbook 44 (2026), Appendix C, and NIST SP 811, Appendix B.8 (knot)
+const FACTORS: Record<SpeedUnit, Rational> = {
+  meter_per_second: new Rational(1, 1),
+  millimeter_per_hour: new Rational(1, 3_600_000),
+  kilometer_per_hour: Rational.fromNumber(1000).divide(Rational.fromNumber(3600)),
+  mile_per_hour: Rational.fromNumber(1_609_344).divide(Rational.fromNumber(3_600_000)),
+  knot: Rational.fromNumber(1852).divide(Rational.fromNumber(3600)),
+  foot_per_second: Rational.fromNumber(3048).divide(Rational.fromNumber(10_000)),
+  inch_per_hour: Rational.fromNumber(254).divide(Rational.fromNumber(36_000_000)),
+};
 
 describe('SpeedUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [SpeedUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = SpeedUnitConverter.from(1, unit)
+        .to(SPEED_UNIT.METER_PER_SECOND)
+        .convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
-    {
-      from: {
-        unit: SPEED_UNIT.METER_PER_SECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
-        quantity: 3.6,
-      },
-    },
-    {
-      from: {
-        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
-        quantity: 100,
-      },
-      to: {
-        unit: SPEED_UNIT.METER_PER_SECOND,
-        quantity: 27.777777777777775,
-      },
-    },
-    {
-      from: {
-        unit: SPEED_UNIT.MILE_PER_HOUR,
-        quantity: 60,
-      },
-      to: {
-        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
-        quantity: 96.56064,
-      },
-    },
-    {
-      from: {
-        unit: SPEED_UNIT.KNOT,
-        quantity: 1,
-      },
-      to: {
-        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
-        quantity: 1.852,
-      },
-    },
-    {
-      from: {
-        unit: SPEED_UNIT.FOOT_PER_SECOND,
-        quantity: 1,
-      },
-      to: {
-        unit: SPEED_UNIT.METER_PER_SECOND,
-        quantity: 0.3048,
-      },
-    },
     {
       from: {
         unit: SPEED_UNIT.INCH_PER_HOUR,
@@ -74,30 +47,10 @@ describe('SpeedUnitConverter', () => {
         quantity: 1852,
       },
     },
-    {
-      from: {
-        unit: SPEED_UNIT.KILOMETER_PER_HOUR,
-        quantity: 1,
-      },
-      to: {
-        unit: SPEED_UNIT.MILLIMETER_PER_HOUR,
-        quantity: 1_000_000,
-      },
-    },
-    {
-      from: {
-        unit: SPEED_UNIT.MILLIMETER_PER_HOUR,
-        quantity: 1000,
-      },
-      to: {
-        unit: SPEED_UNIT.METER_PER_SECOND,
-        quantity: 0.000277778,
-      },
-    },
   ])('should convert "$from.quantity" $from.unit to "$to.quantity" $to.unit', ({ from, to }) => {
     const result = SpeedUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
 
-    expect(result).toBeCloseTo(to.quantity, 5);
+    expect(result).toBe(to.quantity);
   });
 
   it('should return the original value when converting there and back', () => {
@@ -110,52 +63,7 @@ describe('SpeedUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle common speed conversions', () => {
-    // Speed limit: 55 mph ≈ 88.5 km/h
-    const result = SpeedUnitConverter.from(55, SPEED_UNIT.MILE_PER_HOUR)
-      .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-      .convert();
-
-    expect(result).toBeCloseTo(88.5139, 3);
-  });
-
-  it('should correctly convert wind speeds', () => {
-    // Hurricane force wind: 74 mph ≈ 64.3 knots
-    const result = SpeedUnitConverter.from(74, SPEED_UNIT.MILE_PER_HOUR)
-      .to(SPEED_UNIT.KNOT)
-      .convert();
-
-    expect(result).toBeCloseTo(64.3, 1);
-  });
-
-  it('should correctly convert running speeds', () => {
-    // Marathon world record pace: ~5.69 m/s ≈ 20.5 km/h
-    const result = SpeedUnitConverter.from(5.69, SPEED_UNIT.METER_PER_SECOND)
-      .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-      .convert();
-
-    expect(result).toBeCloseTo(20.484, 3);
-  });
-
-  it('should correctly convert very slow speeds', () => {
-    // Snail speed: ~1 mm/h
-    const result = SpeedUnitConverter.from(1, SPEED_UNIT.MILLIMETER_PER_HOUR)
-      .to(SPEED_UNIT.METER_PER_SECOND)
-      .convert();
-
-    expect(result).toBeCloseTo(0.000000277778, 12);
-  });
-
-  it('should correctly convert aircraft speeds', () => {
-    // Commercial aircraft cruise: ~250 m/s ≈ 900 km/h
-    const result = SpeedUnitConverter.from(250, SPEED_UNIT.METER_PER_SECOND)
-      .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-      .convert();
-
-    expect(result).toBeCloseTo(900, 10);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -195,53 +103,6 @@ describe('SpeedUnitConverter', () => {
         .convert();
 
       expect(result).toBe(42);
-    });
-  });
-
-  describe('real world conversions', () => {
-    it('should correctly convert highway speeds', () => {
-      // Highway speed: 70 mph ≈ 112.7 km/h
-      const result = SpeedUnitConverter.from(70, SPEED_UNIT.MILE_PER_HOUR)
-        .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-        .convert();
-
-      expect(result).toBeCloseTo(112.654, 3);
-    });
-
-    it('should correctly convert sailing speeds', () => {
-      // Good sailing wind: 15 knots ≈ 27.78 km/h
-      const result = SpeedUnitConverter.from(15, SPEED_UNIT.KNOT)
-        .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-        .convert();
-
-      expect(result).toBeCloseTo(27.78, 2);
-    });
-
-    it('should correctly convert walking speeds', () => {
-      // Average walking speed: 1.4 m/s ≈ 3.1 mph
-      const result = SpeedUnitConverter.from(1.4, SPEED_UNIT.METER_PER_SECOND)
-        .to(SPEED_UNIT.MILE_PER_HOUR)
-        .convert();
-
-      expect(result).toBeCloseTo(3.13, 2);
-    });
-
-    it('should correctly convert sound speed', () => {
-      // Speed of sound: ~343 m/s ≈ 1235 km/h
-      const result = SpeedUnitConverter.from(343, SPEED_UNIT.METER_PER_SECOND)
-        .to(SPEED_UNIT.KILOMETER_PER_HOUR)
-        .convert();
-
-      expect(result).toBeCloseTo(1234.8, 1);
-    });
-
-    it('should correctly convert very precise measurements', () => {
-      // Scientific measurement: 1 ft/s to mm/h
-      const result = SpeedUnitConverter.from(1, SPEED_UNIT.FOOT_PER_SECOND)
-        .to(SPEED_UNIT.MILLIMETER_PER_HOUR)
-        .convert();
-
-      expect(result).toBeCloseTo(1_097_280, 5);
     });
   });
 });
