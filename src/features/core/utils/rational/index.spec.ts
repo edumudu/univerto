@@ -35,4 +35,19 @@ describe('Rational', () => {
       expect(results).toEqual(quantities);
     },
   );
+
+  it.each([
+    { from: VOLUME_UNIT.CUP, quantity: 123_456, to: VOLUME_UNIT.CUBIC_INCH, expected: 1_782_396 },
+    {
+      from: VOLUME_UNIT.GALLON,
+      quantity: 1000,
+      to: VOLUME_UNIT.CUBIC_MILLIMETER,
+      expected: 3_785_411_784,
+    },
+  ])(
+    'should convert $quantity $from to exactly $expected $to',
+    ({ from, quantity, to, expected }) => {
+      expect(VolumeUnitConverter.from(quantity, from).to(to).convert()).toBe(expected);
+    },
+  );
 });
