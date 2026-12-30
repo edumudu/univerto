@@ -130,7 +130,7 @@ Meter per second, Millimeter per hour, Kilometer per hour, Mile per hour, Knot, 
 import { DATA_UNIT, DataUnitConverter } from 'univerto/data';
 ```
 
-Bit, Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Petabyte, Exabyte, Kibibyte, Mebibyte, Gibibyte, Tebibyte, Pebibyte, Exbibyte
+Bit, Kilobit, Megabit, Gigabit, Byte, Kilobyte, Megabyte, Gigabyte, Terabyte, Petabyte, Exabyte, Kibibyte, Mebibyte, Gibibyte, Tebibyte, Pebibyte, Exbibyte
 
 **Voltage**
 

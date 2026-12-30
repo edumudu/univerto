@@ -4,6 +4,10 @@ import { DATA_UNIT } from './data-unit';
 import { scaleUnit } from '~/features/core/utils/scale-unit';
 
 const BIT = new Rational(1, 1);
+const KILOBIT = scaleUnit(BIT, 1_000);
+const MEGABIT = scaleUnit(KILOBIT, 1_000);
+const GIGABIT = scaleUnit(MEGABIT, 1_000);
+
 const BYTE = scaleUnit(BIT, 8);
 
 const KILOBYTE = scaleUnit(BYTE, 1_000);
@@ -22,6 +26,9 @@ const EXBIBYTE = scaleUnit(PEBIBYTE, 1_024);
 
 export const dataScale: Record<DataUnit, Rational> = {
   [DATA_UNIT.BIT]: BIT,
+  [DATA_UNIT.KILOBIT]: KILOBIT,
+  [DATA_UNIT.MEGABIT]: MEGABIT,
+  [DATA_UNIT.GIGABIT]: GIGABIT,
   [DATA_UNIT.BYTE]: BYTE,
   [DATA_UNIT.KILOBYTE]: KILOBYTE,
   [DATA_UNIT.KIBIBYTE]: KIBIBYTE,

@@ -6,6 +6,9 @@ import { DATA_UNIT, type DataUnit } from '../constants/data-unit';
 // Factors from NIST, Prefixes for binary multiples (IEC 60027-2), https://physics.nist.gov/cuu/Units/binary.html
 const FACTORS: Record<DataUnit, Rational> = {
   [DATA_UNIT.BIT]: new Rational(1, 1),
+  [DATA_UNIT.KILOBIT]: new Rational(1000, 1),
+  [DATA_UNIT.MEGABIT]: new Rational(1_000_000, 1),
+  [DATA_UNIT.GIGABIT]: new Rational(1_000_000_000, 1),
   [DATA_UNIT.BYTE]: new Rational(8, 1),
   [DATA_UNIT.KILOBYTE]: new Rational(8000, 1),
   [DATA_UNIT.KIBIBYTE]: new Rational(8192, 1),
