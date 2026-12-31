@@ -1,291 +1,39 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { DataUnitConverter } from './data-unit-converter';
-import { DATA_UNIT } from '../constants/data-unit';
+import { DATA_UNIT, type DataUnit } from '../constants/data-unit';
+
+// Factors from NIST, Prefixes for binary multiples (IEC 60027-2), https://physics.nist.gov/cuu/Units/binary.html
+const FACTORS: Record<DataUnit, Rational> = {
+  [DATA_UNIT.BIT]: new Rational(1, 1),
+  [DATA_UNIT.BYTE]: new Rational(8, 1),
+  [DATA_UNIT.KILOBYTE]: new Rational(8000, 1),
+  [DATA_UNIT.KIBIBYTE]: new Rational(8192, 1),
+  [DATA_UNIT.MEGABYTE]: new Rational(8_000_000, 1),
+  [DATA_UNIT.MEBIBYTE]: new Rational(8_388_608, 1),
+  [DATA_UNIT.GIGABYTE]: new Rational(8_000_000_000, 1),
+  [DATA_UNIT.GIBIBYTE]: new Rational(8_589_934_592, 1),
+  [DATA_UNIT.TERABYTE]: new Rational(8_000_000_000_000, 1),
+  [DATA_UNIT.TEBIBYTE]: new Rational(8_796_093_022_208, 1),
+  [DATA_UNIT.PETABYTE]: new Rational(8_000_000_000_000_000, 1),
+  [DATA_UNIT.PEBIBYTE]: new Rational(9_007_199_254_740_992, 1),
+  [DATA_UNIT.EXABYTE]: new Rational(8_000_000_000_000_000_000, 1),
+  [DATA_UNIT.EXBIBYTE]: new Rational(9_223_372_036_854_775_808, 1),
+};
 
 describe('DataUnitConverter', () => {
+  it.each(Object.entries(FACTORS) as [DataUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = DataUnitConverter.from(1, unit).to(DATA_UNIT.BIT).convertToRational();
+
+      expect(result).toEqual(factor);
+    },
+  );
+
   it.each([
     {
       from: {
-        unit: DATA_UNIT.BIT,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 0.125,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.KILOBYTE,
-        quantity: 0.001,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.KILOBYTE,
-        quantity: 100,
-      },
-      to: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 0.1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.GIGABYTE,
-        quantity: 0.001,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.KILOBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.GIGABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.TERABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.PETABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.EXABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000_000_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.KIBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 10,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.MEBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 20,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.GIBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 30,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.TEBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 40,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.PEBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 50,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.EXBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 60,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000,
-      },
-      to: {
-        unit: DATA_UNIT.KILOBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000,
-      },
-      to: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000,
-      },
-      to: {
-        unit: DATA_UNIT.GIGABYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000,
-      },
-      to: {
-        unit: DATA_UNIT.TERABYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000_000,
-      },
-      to: {
-        unit: DATA_UNIT.PETABYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 1_000_000_000_000_000_000,
-      },
-      to: {
-        unit: DATA_UNIT.EXABYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 10,
-      },
-      to: {
-        unit: DATA_UNIT.KIBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 20,
-      },
-      to: {
-        unit: DATA_UNIT.MEBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 30,
-      },
-      to: {
-        unit: DATA_UNIT.GIBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 40,
-      },
-      to: {
-        unit: DATA_UNIT.TEBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 50,
-      },
-      to: {
-        unit: DATA_UNIT.PEBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.BYTE,
-        quantity: 2 ** 60,
-      },
-      to: {
-        unit: DATA_UNIT.EXBIBYTE,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
         unit: DATA_UNIT.MEBIBYTE,
         quantity: 1,
       },
@@ -296,91 +44,11 @@ describe('DataUnitConverter', () => {
     },
     {
       from: {
-        unit: DATA_UNIT.GIBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.MEBIBYTE,
-        quantity: 1_024,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.TEBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.GIBIBYTE,
-        quantity: 1_024,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.PEBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.TEBIBYTE,
-        quantity: 1_024,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.EXBIBYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.PEBIBYTE,
-        quantity: 1_024,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.KILOBYTE,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.GIGABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.MEGABYTE,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
         unit: DATA_UNIT.TERABYTE,
         quantity: 1,
       },
       to: {
         unit: DATA_UNIT.GIGABYTE,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.PETABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.TERABYTE,
-        quantity: 1_000,
-      },
-    },
-    {
-      from: {
-        unit: DATA_UNIT.EXABYTE,
-        quantity: 1,
-      },
-      to: {
-        unit: DATA_UNIT.PETABYTE,
         quantity: 1_000,
       },
     },
@@ -398,13 +66,7 @@ describe('DataUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle large number conversions', () => {
-    const result = DataUnitConverter.from(1000000, DATA_UNIT.BIT).to(DATA_UNIT.BYTE).convert();
-
-    expect(result).toBe(125000);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -421,15 +83,15 @@ describe('DataUnitConverter', () => {
 
   describe('edge cases', () => {
     it('should return 0 when converting 0 of any unit', () => {
-      const result = DataUnitConverter.from(0, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert();
+      const result = DataUnitConverter.from(0, DATA_UNIT.BYTE).to(DATA_UNIT.KILOBYTE).convert();
 
       expect(result).toBe(0);
     });
 
     it('should handle negative values', () => {
-      const result = DataUnitConverter.from(-2, DATA_UNIT.BIT).to(DATA_UNIT.BIT).convert();
+      const result = DataUnitConverter.from(-2, DATA_UNIT.KILOBYTE).to(DATA_UNIT.BYTE).convert();
 
-      expect(result).toBe(-2);
+      expect(result).toBe(-2_000);
     });
 
     it('should return the same value when converting to the same unit', () => {
