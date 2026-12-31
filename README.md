@@ -33,7 +33,17 @@ const milliseconds = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
   .to(TIME_UNIT.MILLISECOND)
   .convert();
 
-console.log(milliseconds); // 3_600_000
+console.log(milliseconds); // 3600000
+```
+
+Unit names also work as plain strings, with the same type safety:
+
+```ts
+import { TimeUnitConverter } from 'univerto/time';
+
+const milliseconds = TimeUnitConverter.from(1, 'hour').to('millisecond').convert();
+
+console.log(milliseconds); // 3600000
 ```
 
 Or you can get the fraction to be able to pass it to your lib of choice do the final math
@@ -60,7 +70,7 @@ const fraction = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
 
 const result = new Decimal(fraction.numerator).div(fraction.denominator);
 
-console.log(result.toString()); // "3_600_000"
+console.log(result.toString()); // 3600000
 ```
 
 #### Precision
@@ -72,7 +82,7 @@ If you need maximum precision, use integer inputs and `convertToFraction()`. `co
 - **Type-safe**: Ensures only valid units are used.
 - **Fluent API**: Chainable methods for easy conversion.
 - **Zero dependencies**: Lightweight and easy to include in any project.
-- **Precise calculations**: The lib represents the numbers as fractions internally to avoid floating point insistencies
+- **Precise calculations**: The lib represents the numbers as fractions internally to avoid floating point inconsistencies
 
 ### Supported Units
 
@@ -99,6 +109,8 @@ import { VOLUME_UNIT, VolumeUnitConverter } from 'univerto/volume';
 ```
 
 Cubic millimeter, Cubic centimeter, Cubic meter, Cubic kilometer, Milliliter, Liter, Kiloliter, Megaliter, Gigaliter, Cubic inch, Cubic foot, Cubic yard, Teaspoon, Tablespoon, Fluid ounce, Cup, Pint, Quart, Gallon, Imperial pint, Imperial gallon
+
+Pint, quart, gallon, cup, fluid ounce, tablespoon and teaspoon are US customary units.
 
 **Mass**
 
