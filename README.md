@@ -44,9 +44,6 @@ import { TimeUnitConverter } from 'univerto/time';
 const milliseconds = TimeUnitConverter.from(1, 'hour').to('millisecond').convert();
 
 console.log(milliseconds); // 3600000
-
-// Type error: 'meter' is not a time unit
-// TimeUnitConverter.from(1, 'meter')
 ```
 
 Or you can get the fraction to be able to pass it to your lib of choice do the final math
