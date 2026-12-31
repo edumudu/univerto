@@ -10,7 +10,7 @@ const SQUARE_CENTIMETER = scaleUnit(SQUARE_METER, 1, 1e4);
 const HECTARE = scaleUnit(SQUARE_METER, 10_000);
 const SQUARE_KILOMETER = scaleUnit(SQUARE_METER, 1_000_000);
 
-const SQUARE_INCH = scaleUnit(SQUARE_MILLIMETER, 645.16);
+const SQUARE_INCH = scaleUnit(SQUARE_MILLIMETER, 64_516, 100);
 const SQUARE_FOOT = scaleUnit(SQUARE_INCH, 144);
 const ACRE = scaleUnit(SQUARE_FOOT, 43_560);
 const SQUARE_MILE = scaleUnit(ACRE, 640);
