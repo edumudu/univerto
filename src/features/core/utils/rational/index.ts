@@ -1,6 +1,21 @@
+function commonDivisor(a: number, b: number) {
+  if (!Number.isInteger(a) || !Number.isInteger(b)) return 1;
+
+  let remainder = 0;
+
+  while (b) {
+    remainder = a % b;
+
+    a = b;
+    b = remainder;
+  }
+
+  return Math.abs(a) || 1;
+}
+
 export class Rational {
-  private numerator: number;
-  private denominator: number;
+  declare readonly numerator: number;
+  declare readonly denominator: number;
 
   constructor(numerator: number, denominator: number) {
     this.numerator = numerator;
@@ -23,11 +38,17 @@ export class Rational {
   }
 
   multiply(other: Rational) {
-    return new Rational(this.numerator * other.numerator, this.denominator * other.denominator);
+    const left = commonDivisor(this.numerator, other.denominator);
+    const right = commonDivisor(other.numerator, this.denominator);
+
+    return new Rational(
+      (this.numerator / left) * (other.numerator / right),
+      (this.denominator / right) * (other.denominator / left),
+    );
   }
 
   divide(other: Rational) {
-    return new Rational(this.numerator * other.denominator, this.denominator * other.numerator);
+    return this.multiply(new Rational(other.denominator, other.numerator));
   }
 
   static pow(base: number, exp: number) {
