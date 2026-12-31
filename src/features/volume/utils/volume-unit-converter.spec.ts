@@ -24,6 +24,8 @@ const FACTORS: Record<VolumeUnit, Rational> = {
   pint: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(8_000_000_000_000)),
   quart: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(4_000_000_000_000)),
   gallon: Rational.fromNumber(3_785_411_784).divide(Rational.fromNumber(1_000_000_000_000)),
+  imperial_pint: Rational.fromNumber(56_826_125).divide(Rational.fromNumber(100_000_000_000)),
+  imperial_gallon: new Rational(454_609, 100_000_000),
 };
 
 describe('VolumeUnitConverter', () => {

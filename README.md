@@ -98,7 +98,7 @@ Square millimeter, Square centimeter, Square meter, Hectare, Square kilometer, S
 import { VOLUME_UNIT, VolumeUnitConverter } from 'univerto/volume';
 ```
 
-Cubic millimeter, Cubic centimeter, Cubic meter, Cubic kilometer, Milliliter, Liter, Kiloliter, Megaliter, Gigaliter, Cubic inch, Cubic foot, Cubic yard, Teaspoon, Tablespoon, Fluid ounce, Cup, Pint, Quart, Gallon
+Cubic millimeter, Cubic centimeter, Cubic meter, Cubic kilometer, Milliliter, Liter, Kiloliter, Megaliter, Gigaliter, Cubic inch, Cubic foot, Cubic yard, Teaspoon, Tablespoon, Fluid ounce, Cup, Pint, Quart, Gallon, Imperial pint, Imperial gallon
 
 **Mass**
 
