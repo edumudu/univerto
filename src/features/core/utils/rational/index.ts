@@ -1,23 +1,25 @@
-function reduce(numerator: number, denominator: number) {
-  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator))
-    return [numerator, denominator];
+function commonDivisor(a: number, b: number) {
+  if (!Number.isInteger(a) || !Number.isInteger(b)) return 1;
 
-  let divisor = numerator;
-  let remainder = denominator;
+  let remainder = 0;
 
-  while (remainder) [divisor, remainder] = [remainder, divisor % remainder];
+  while (b) {
+    remainder = a % b;
 
-  divisor = Math.abs(divisor) || 1;
+    a = b;
+    b = remainder;
+  }
 
-  return [numerator / divisor, denominator / divisor];
+  return Math.abs(a) || 1;
 }
 
 export class Rational {
-  private numerator: number;
-  private denominator: number;
+  declare readonly numerator: number;
+  declare readonly denominator: number;
 
   constructor(numerator: number, denominator: number) {
-    [this.numerator, this.denominator] = reduce(numerator, denominator);
+    this.numerator = numerator;
+    this.denominator = denominator;
   }
 
   static fromNumber(number: number) {
@@ -36,16 +38,13 @@ export class Rational {
   }
 
   multiply(other: Rational) {
-    const terms = [this.numerator, this.denominator, other.numerator, other.denominator];
+    const left = commonDivisor(this.numerator, other.denominator);
+    const right = commonDivisor(other.numerator, this.denominator);
 
-    if (!terms.every(Number.isInteger)) {
-      return new Rational(this.numerator * other.numerator, this.denominator * other.denominator);
-    }
-
-    const [thisNumerator, otherDenominator] = reduce(this.numerator, other.denominator);
-    const [otherNumerator, thisDenominator] = reduce(other.numerator, this.denominator);
-
-    return new Rational(thisNumerator * otherNumerator, thisDenominator * otherDenominator);
+    return new Rational(
+      (this.numerator / left) * (other.numerator / right),
+      (this.denominator / right) * (other.denominator / left),
+    );
   }
 
   divide(other: Rational) {
