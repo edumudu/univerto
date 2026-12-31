@@ -85,7 +85,7 @@ If you need maximum precision, use integer inputs and `convertToFraction()`. `co
 - **Type-safe**: Ensures only valid units are used.
 - **Fluent API**: Chainable methods for easy conversion.
 - **Zero dependencies**: Lightweight and easy to include in any project.
-- **Fraction-based calculations**: Values are kept as a numerator and a denominator, both JavaScript numbers, and divided once at the end.
+- **Precise calculations**: The lib represents the numbers as fractions internally to avoid floating point inconsistencies
 
 ### Supported Units
 
