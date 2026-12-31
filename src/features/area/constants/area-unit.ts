@@ -11,6 +11,7 @@ export const AREA_UNIT = Object.freeze({
   // Imperial/US units
   SQUARE_INCH: 'square_inch',
   SQUARE_FOOT: 'square_foot',
+  SQUARE_YARD: 'square_yard',
   ACRE: 'acre',
   SQUARE_MILE: 'square_mile',
 });
