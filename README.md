@@ -146,7 +146,7 @@ Millivolt, Volt, Kilovolt, Megavolt
 import { CURRENT_UNIT, CurrentUnitConverter } from 'univerto/current';
 ```
 
-Milliampere, Ampere, Kiloampere
+Microampere, Milliampere, Ampere, Kiloampere
 
 **Frequency**
 

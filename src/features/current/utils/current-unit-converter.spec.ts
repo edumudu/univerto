@@ -5,6 +5,7 @@ import { CURRENT_UNIT, type CurrentUnit } from '../constants/current-unit';
 
 // Factors from the SI prefixes, SI Brochure (9th edition), Table 7
 const FACTORS: Record<CurrentUnit, Rational> = {
+  [CURRENT_UNIT.MICROAMPERE]: new Rational(1, 1_000_000),
   [CURRENT_UNIT.MILLIAMPERE]: new Rational(1, 1000),
   [CURRENT_UNIT.AMPERE]: new Rational(1, 1),
   [CURRENT_UNIT.KILOAMPERE]: new Rational(1000, 1),
