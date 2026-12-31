@@ -19,7 +19,7 @@ const CUBIC_INCH = scaleUnit(CUBIC_CENTIMETER, 16387064, 1_000_000);
 const CUBIC_FOOT = scaleUnit(CUBIC_INCH, 1728);
 const CUBIC_YARD = scaleUnit(CUBIC_FOOT, 27);
 
-const TEASPOON = scaleUnit(CUBIC_METER, 492892159375, 1e17);
+const TEASPOON = scaleUnit(CUBIC_INCH, 231, 768);
 const TABLESPOON = scaleUnit(TEASPOON, 3);
 const FLUID_OUNCE = scaleUnit(TABLESPOON, 2);
 const CUP = scaleUnit(FLUID_OUNCE, 8);
