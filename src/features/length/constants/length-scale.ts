@@ -20,6 +20,8 @@ const FURLONG = scaleUnit(CHAIN, 10);
 const MILE = scaleUnit(FURLONG, 8);
 const LEAGUE = scaleUnit(MILE, 3);
 
+const NAUTICAL_MILE = scaleUnit(METER, 1_852);
+
 export const lengthScale: Record<LengthUnit, Rational> = {
   [LENGTH_UNIT.NANOMETER]: NANOMETER,
   [LENGTH_UNIT.MICROMETER]: MICROMETER,
@@ -36,4 +38,6 @@ export const lengthScale: Record<LengthUnit, Rational> = {
   [LENGTH_UNIT.FURLONG]: FURLONG,
   [LENGTH_UNIT.MILE]: MILE,
   [LENGTH_UNIT.LEAGUE]: LEAGUE,
+
+  [LENGTH_UNIT.NAUTICAL_MILE]: NAUTICAL_MILE,
 };

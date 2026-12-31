@@ -3,7 +3,7 @@ import { Rational } from '~/features/core/utils/rational';
 import { LengthUnitConverter } from './length-unit-converter';
 import { LENGTH_UNIT, type LengthUnit } from '../constants/length-unit';
 
-// Factors from NIST Handbook 44 (2026), Appendix C
+// Factors from NIST Handbook 44 (2026), Appendix C, and BIPM SI Brochure, Table 8 (nautical mile)
 const FACTORS: Record<LengthUnit, Rational> = {
   nanometer: new Rational(1, 1_000_000_000),
   micrometer: new Rational(1, 1_000_000),
@@ -20,6 +20,8 @@ const FACTORS: Record<LengthUnit, Rational> = {
   furlong: Rational.fromNumber(201_168).divide(Rational.fromNumber(1000)),
   mile: Rational.fromNumber(1_609_344).divide(Rational.fromNumber(1000)),
   league: Rational.fromNumber(4_828_032).divide(Rational.fromNumber(1000)),
+
+  nautical_mile: new Rational(1852, 1),
 };
 
 describe('LengthUnitConverter', () => {

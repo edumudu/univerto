@@ -16,4 +16,6 @@ export const LENGTH_UNIT = Object.freeze({
   FURLONG: 'furlong',
   MILE: 'mile',
   LEAGUE: 'league',
+
+  NAUTICAL_MILE: 'nautical_mile',
 });
