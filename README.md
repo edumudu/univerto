@@ -33,7 +33,7 @@ const milliseconds = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
   .to(TIME_UNIT.MILLISECOND)
   .convert();
 
-console.log(milliseconds); // 3_600_000
+console.log(milliseconds); // 3600000
 ```
 
 Unit names also work as plain strings, with the same type safety:
@@ -43,7 +43,7 @@ import { TimeUnitConverter } from 'univerto/time';
 
 const milliseconds = TimeUnitConverter.from(1, 'hour').to('millisecond').convert();
 
-console.log(milliseconds); // 3_600_000
+console.log(milliseconds); // 3600000
 
 // Type error: 'meter' is not a time unit
 // TimeUnitConverter.from(1, 'meter')
@@ -73,7 +73,7 @@ const fraction = TimeUnitConverter.from(1, TIME_UNIT.HOUR)
 
 const result = new Decimal(fraction.numerator).div(fraction.denominator);
 
-console.log(result.toString()); // 3_600_000
+console.log(result.toString()); // 3600000
 ```
 
 #### Precision
