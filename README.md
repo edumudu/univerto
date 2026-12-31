@@ -113,6 +113,8 @@ import { VOLUME_UNIT, VolumeUnitConverter } from 'univerto/volume';
 
 Cubic millimeter, Cubic centimeter, Cubic meter, Cubic kilometer, Milliliter, Liter, Kiloliter, Megaliter, Gigaliter, Cubic inch, Cubic foot, Cubic yard, Teaspoon, Tablespoon, Fluid ounce, Cup, Pint, Quart, Gallon
 
+Pint, quart, gallon, cup, fluid ounce, tablespoon and teaspoon are US customary units.
+
 **Mass**
 
 ```ts
@@ -168,16 +170,6 @@ import { FREQUENCY_UNIT, FrequencyUnitConverter } from 'univerto/frequency';
 ```
 
 Millihertz, Hertz, Kilohertz, Megahertz, Gigahertz, Terahertz, RPM (revolutions per minute), Degree per second
-
-### Unit definitions
-
-Some unit names have more than one meaning. These are the definitions used here:
-
-- **Month and year**: a month is 30 days and a year is 365 days, so 12 months (360 days) is not 1 year.
-- **Pint, quart, gallon, cup, fluid ounce, tablespoon and teaspoon**: US customary units, not imperial.
-- **Kilobyte and kibibyte**: a kilobyte is 1000 bytes and a kibibyte is 1024 bytes. The larger data units follow the same pattern.
-- **League**: 3 statute miles.
-- **RPM and degree per second**: converted as turns per second, so 60 rpm and 360 degrees per second are both 1 hertz.
 
 ### Inspiration
 
