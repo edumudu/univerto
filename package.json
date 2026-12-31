@@ -1,6 +1,6 @@
 {
   "name": "univerto",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "description": "Simple, 0-dependency unit converter with fluent API",
   "keywords": [
     "converter",
