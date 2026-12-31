@@ -1,94 +1,31 @@
 import { describe, expect, it } from 'vite-plus/test';
+import { Rational } from '~/features/core/utils/rational';
 import { MassUnitConverter } from './mass-unit-converter';
-import { MASS_UNIT } from '../constants/mass-unit';
+import { MASS_UNIT, type MassUnit } from '../constants/mass-unit';
+
+// Factors from NIST Handbook 44 (2026), Appendix C
+const FACTORS: Record<MassUnit, Rational> = {
+  microgram: new Rational(1, 1_000_000),
+  milligram: new Rational(1, 1000),
+  gram: new Rational(1, 1),
+  kilogram: new Rational(1000, 1),
+  metric_ton: new Rational(1_000_000, 1),
+  ounce: Rational.fromNumber(28_349_523_125).divide(Rational.fromNumber(1_000_000_000)),
+  pound: new Rational(45_359_237, 100_000),
+  stone: Rational.fromNumber(635_029_318).divide(Rational.fromNumber(100_000)),
+  short_ton: Rational.fromNumber(90_718_474).divide(Rational.fromNumber(100)),
+  long_ton: Rational.fromNumber(10_160_469_088).divide(Rational.fromNumber(10_000)),
+};
 
 describe('MassUnitConverter', () => {
-  it.each([
-    {
-      from: {
-        unit: MASS_UNIT.MICROGRAM,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.MILLIGRAM,
-        quantity: 0.001,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.MILLIGRAM,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.GRAM,
-        quantity: 0.001,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.GRAM,
-        quantity: 1000,
-      },
-      to: {
-        unit: MASS_UNIT.KILOGRAM,
-        quantity: 1,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.KILOGRAM,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.METRIC_TON,
-        quantity: 0.001,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.POUND,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.OUNCE,
-        quantity: 16,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.STONE,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.POUND,
-        quantity: 14,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.SHORT_TON,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.POUND,
-        quantity: 2000,
-      },
-    },
-    {
-      from: {
-        unit: MASS_UNIT.LONG_TON,
-        quantity: 1,
-      },
-      to: {
-        unit: MASS_UNIT.POUND,
-        quantity: 2240,
-      },
-    },
-  ])('should convert "$from.quantity" $from.unit to to "$to.quantity" $to.unit', ({ from, to }) => {
-    const result = MassUnitConverter.from(from.quantity, from.unit).to(to.unit).convert();
+  it.each(Object.entries(FACTORS) as [MassUnit, Rational][])(
+    'should convert 1 %s using its official factor',
+    (unit, factor) => {
+      const result = MassUnitConverter.from(1, unit).to(MASS_UNIT.GRAM).convertToRational();
 
-    expect(result).toBeCloseTo(to.quantity, 10);
-  });
+      expect(result).toEqual(factor);
+    },
+  );
 
   it.each([
     {
@@ -128,29 +65,7 @@ describe('MassUnitConverter', () => {
       .to(originalUnit)
       .convert();
 
-    expect(convertedBack).toBeCloseTo(value, 10);
-  });
-
-  it('should correctly handle large number conversions', () => {
-    const result = MassUnitConverter.from(1000000, MASS_UNIT.MICROGRAM)
-      .to(MASS_UNIT.GRAM)
-      .convert();
-
-    expect(result).toBe(1);
-  });
-
-  it('should correctly convert between metric and imperial units', () => {
-    // 1 kilogram ≈ 2.20462 pounds
-    const result = MassUnitConverter.from(1, MASS_UNIT.KILOGRAM).to(MASS_UNIT.POUND).convert();
-
-    expect(result).toBeCloseTo(2.20462, 4);
-  });
-
-  it('should correctly convert ounces to grams', () => {
-    // 1 ounce = 28.349523125 grams
-    const result = MassUnitConverter.from(1, MASS_UNIT.OUNCE).to(MASS_UNIT.GRAM).convert();
-
-    expect(result).toBeCloseTo(28.349523125, 8);
+    expect(convertedBack).toBe(value);
   });
 
   describe('from', () => {
@@ -167,19 +82,15 @@ describe('MassUnitConverter', () => {
 
   describe('edge cases', () => {
     it('should return 0 when converting 0 of any unit', () => {
-      const result = MassUnitConverter.from(0, MASS_UNIT.MICROGRAM)
-        .to(MASS_UNIT.MICROGRAM)
-        .convert();
+      const result = MassUnitConverter.from(0, MASS_UNIT.POUND).to(MASS_UNIT.KILOGRAM).convert();
 
       expect(result).toBe(0);
     });
 
     it('should handle negative values', () => {
-      const result = MassUnitConverter.from(-2, MASS_UNIT.MICROGRAM)
-        .to(MASS_UNIT.MICROGRAM)
-        .convert();
+      const result = MassUnitConverter.from(-2, MASS_UNIT.POUND).to(MASS_UNIT.OUNCE).convert();
 
-      expect(result).toBe(-2);
+      expect(result).toBe(-32);
     });
 
     it('should return the same value when converting to the same unit', () => {
